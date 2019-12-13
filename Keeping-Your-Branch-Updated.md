@@ -1,0 +1,1 @@
+Core-v4 is a repository that frequently contributed to. See [these slides](https://docs.google.com/presentation/d/1rhuZ8rbzsolb3zLyRGfYJnwh8_-WQDJiEmUbucbxAVM/edit?usp=sharing) on how to make sure your machine stays up to date with GitHub.
