@@ -19,7 +19,11 @@ npm run frontend
 Shortly after, a window in your browser will open with the website on `localhost:3000`.
 
 ### Frontend and MongoDB
-To run the application connected to the backend database enter the command below:
+To get our database up and running, enter this command **within the Core-v4 directory**.
+```
+mongod
+```
+In a new terminal window or tab, run the application with the command below:
 ```
 npm start
 ```
