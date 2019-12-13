@@ -1,20 +1,17 @@
-## Before Starting
-Create a new branch using git.
-```
-git checkout -b tutorial
-```
-
 ## Folder Structure
 With Core-v4 open in your editor of choice, let's take a look at the folder structure.
 
-The `src/` folder contains all of our React code.
-
-Taking a look into `Pages/` we see each website page gets it's own folder. The folder has a `.js` file and optional `.css` file.
+The `src/` folder contains all of our React code that is viewable in the front end. In `Pages/`, we see each page of the website gets it's own folder. The folder has a `.js` file and optional `.css` file.
 
 ![pages folder](https://cdn1.imggmi.com/uploads/2019/12/13/691e7d44c24fb1b55f515f922713e333-full.png)
 
 ## Adding to the Existing Structure
 Let's add our own web page about our favorite food.
+
+First, create a new branch using git.
+```
+git checkout -b tutorial
+```
 
 ### Adding a Directory in Pages
 I added a folder called `FavoriteFood/` and a file called `FavoriteFood.js`. The contents can be seen below:
@@ -37,7 +34,9 @@ Run the front end of the application with:
 npm run frontend
 ```
 Shortly after, the webpage will load. By navigating to `localhost:3000/food` we can now see:
-[rendered component](https://cdn1.imggmi.com/uploads/2019/12/13/25cc643b2c3b818d92b8ddeaac5a1ee3-full.png)
+
+![rendered component](https://cdn1.imggmi.com/uploads/2019/12/13/25cc643b2c3b818d92b8ddeaac5a1ee3-full.png)
+
 Congratulations! You have added a new webpage to the site! You can save these changes to the branch below
 ```
 git add .
