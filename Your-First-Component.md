@@ -13,7 +13,7 @@ Let's add our own web page about our favorite food.
 ### Adding a Directory in Pages
 I added a folder called `FavoriteFood/` and a file called `FavoriteFood.js`. The contents can be seen below:
 
-[food file](https://cdn1.imggmi.com/uploads/2019/12/13/f3df2b6c6f6878f5f112bbd32e9cd787-full.png)
+![food file](https://cdn1.imggmi.com/uploads/2019/12/13/f3df2b6c6f6878f5f112bbd32e9cd787-full.png)
 
 ### Adding our Component to Routes
 We now have some valid React code, and we will 
