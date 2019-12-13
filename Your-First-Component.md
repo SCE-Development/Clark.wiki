@@ -1,3 +1,9 @@
+## Before Starting
+Create a new branch using git.
+```
+git checkout -b tutorial
+```
+
 ## Folder Structure
 With Core-v4 open in your editor of choice, let's take a look at the folder structure.
 
@@ -16,6 +22,24 @@ I added a folder called `FavoriteFood/` and a file called `FavoriteFood.js`. The
 ![food file](https://cdn1.imggmi.com/uploads/2019/12/13/f3df2b6c6f6878f5f112bbd32e9cd787-full.png)
 
 ### Adding our Component to Routes
-We now have some valid React code, and we will 
+Locate `src/App.js`. We first must import our component at the top of the file with:
+```js
+import FavoriteFood from './Pages/FavoriteFood/FavoriteFood'
+```
+Next, lets add a route among the `<Route />` components with:
+```jsx
+<Route exact path='/food' component={FavoriteFood} />
+```
 
 ## Viewing our code in the browser
+Run the front end of the application with:
+```
+npm run frontend
+```
+Shortly after, the webpage will load. By navigating to `localhost:3000/food` we can now see:
+[rendered component](https://cdn1.imggmi.com/uploads/2019/12/13/25cc643b2c3b818d92b8ddeaac5a1ee3-full.png)
+Congratulations! You have added a new webpage to the site! You can save these changes to the branch below
+```
+git add .
+git commit -m "added favorite food"
+```
