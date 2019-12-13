@@ -27,4 +27,4 @@ In a new terminal window or tab, run the application with the command below:
 ```
 npm start
 ```
-After some time, the application will load in the browser's terminal
+After some time, the application will load in the browser's terminal.
