@@ -2,7 +2,7 @@
 [![discord](https://img.shields.io/discord/622584011629527053)](https://discord.gg/HxsbmFq)
 ![issues](https://img.shields.io/github/issues/SCE-Development/Core-v4)
 
-# Welcome to the SCE Website Wiki
+# Welcome to the SCE Website Wiki!
 The goal of this homepage is to help contributors better understand our infrastructure and design principles.
 
 ## Contents
