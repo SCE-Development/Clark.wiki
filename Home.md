@@ -1,5 +1,7 @@
 ![travis build](https://travis-ci.com/SCE-Development/Core-v4.svg?branch=dev)
 [![discord](https://img.shields.io/discord/622584011629527053)](https://discord.gg/HxsbmFq)
+![issues](https://img.shields.io/github/issues/SCE-Development/Core-v4)
+
 # Welcome to the SCE Website Wiki
 *Made entirely by SJSU students, this website is the club's outward face on the internet.*
 The goal of this homepage is to help contributors better understand our infrastructure and design principles.
