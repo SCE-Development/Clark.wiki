@@ -3,7 +3,6 @@
 ![issues](https://img.shields.io/github/issues/SCE-Development/Core-v4)
 
 # Welcome to the SCE Website Wiki
-*Made entirely by SJSU students, this website is the club's outward face on the internet.*
 The goal of this homepage is to help contributors better understand our infrastructure and design principles.
 
 ## Contents
