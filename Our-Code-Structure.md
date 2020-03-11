@@ -1,5 +1,5 @@
 # Architecture Diagram
-[![sce-architecture](https://lh3.googleusercontent.com/d/1hQVKZF05u59gwPS6oHOnUAOQyM8hHgc8=s2800)](https://drive.google.com/file/d/1hQVKZF05u59gwPS6oHOnUAOQyM8hHgc8/view?usp=sharing)
+[![sce-architecture](https://lh3.googleusercontent.com/d/1Nv3s4tSsH90ZqHH9IyoCliWXT1ybQKWs=s2800)](https://drive.google.com/file/d/1hQVKZF05u59gwPS6oHOnUAOQyM8hHgc8/view?usp=sharing)
 
 # User
 
