@@ -1,5 +1,3 @@
-From [`jerrylee17/printingRPC`](https://github.com/jerrylee17/printingRPC/)
-
 # Printing using LPD with gRPC and Protocol Buffers
 We made use of 
 [Protocol Buffers](https://developers.google.com/protocol-buffers) and 
@@ -13,30 +11,145 @@ Since Google Cloud printing is
 we are developing a new method of printing. Using the LPD protocol, we no 
 longer need to rely on other services to host our printing page.
 
-### Server
-Our server side `PrintServicer` is written in Python 
-in the file `printingServer.py`. 
 
-#### PrintServicer Object
+## Overview
+We use the client-server model where the client is written in node
+and the server is written in python. To print, call the following
+function in `printing_client.py`
+```js
+function sendPrintRequest(raw, copies, sides, pageRanges, destination)
+```
+To modify the printing options, change the following 
+line in `printing_client.js`
+```js
+const printOptions = {
+    'sides': 'one-sided',
+    'page-ranges': 'NA'
+};
+```
+
+## Generating Code
+### Node
+To generate the `*_pb.js` files in `client/`, first install 
+[protoc-gen-grpc](https://www.npmjs.com/package/protoc-gen-grpc) using npm:
+
+```
+npm install -g protoc-gen-grpc
+```
+
+Then, generate the files from the **topmost directory** in this repository 
+using the tool:
+
+```
+protoc-gen-grpc \
+--js_out=import_style=commonjs,binary:./client/ \
+--grpc_out=./client --proto_path proto/ \
+./proto/<your proto file here>
+```
+
+
+### Python
+To generate the `print_pb2*.py` files in `server/`, first install 
+[grpc for python](https://grpc.io/docs/quickstart/python/#install-grpc) using 
+pip:
+
+```
+python3 -m pip install grpcio
+```
+
+Then, generate the files from the **topmost directory** in this repository 
+using the tool:
+```
+cd proto && python3 -m grpc_tools.protoc -I. --python_out=. \
+--grpc_python_out=. <your proto here>
+```
+## Client
+The printer RPC is called from `print_client.js`. An example of the function 
+is invoked below:
+
+```js
+printOptions = {
+    'sides': sides,
+    'page-ranges': pageRanges
+};
+let client = new services.PrinterClient('localhost:50051',
+    grpc.credentials.createInsecure());
+let request = new messages.PrintRequest();
+request.setCopies(copies);
+request.setDestination(destination);
+request.setEncodedFile(raw);
+for (let key in printOptions) {
+    request.getOptionsMap().set(key, printOptions[key]);
+}
+return new Promise(function (resolve, reject) {
+    client.printPage(request, function (err, response) {
+        if (err || response.getMessage() == 'error') {
+            reject({ message: 'Failed to print', error: true })
+        }
+        resolve({
+            message: response && response.getMessage(),
+            error: false
+        })
+    })
+})
+```
+We first define the client to be of the Printer service type. As mentioned 
+above, the `Printer` service contains the RPC `PrintPage`, which is 
+implemented in the `printing_server.py` file.
+
+We then initialize a `PrintRequest` proto, setting each proto field to what we 
+send appropriate values.
+
+We then invoke the `PrintPage` RPC from the `.js` file, sending a 
+`PrintRequest` protobuf to the RPC. In this process, we return a promise so
+we know if the function call succeeded. 
+
+
+## Server
+Our server side `PrintServicer` is written in Python 
+in the file `printing_server.py`. 
+
+### PrintServicer Object
 ```python
 class PrintServicer(print_pb2_grpc.PrinterServicer):
+    def DeterminePrinterForJob(self, copies):
+        pass
+    def SendRequestToPrinter(self, encoded_file, copies=1, options={}):
+        # Contains LPD commands
+        pass
     def PrintPage(self, request, context):
         response = print_pb2.PrintResponse()
-        response.message = printme.PrintMe(
-            raw=request.encoded_file, d=request.destination,
-            n=request.copies, options=request.options)
+        response.message = self.SendRequestToPrinter(
+            encoded_file=request.encoded_file,
+            copies=request.copies, options=request.options)
         return response
+
 ```
 
 There is a `PrintServicer` object that has the 
 server functions derived from the automatically generated
 `print_pb2_grpc` files from the proto. 
 We generate a response, which represents the status of 
-the printer. `PrintMe` is then called, which executes 
+the printer. `SendRequestToPrinter` is then called, which executes 
 the printing procedure and returns a status.
 The resulting status is sent back to the client.
 
-#### Connecting to Server
+```python
+class PrintServicer(print_pb2_grpc.PrinterServicer):
+    pages = 0
+    def DeterminePrinterForJob(self, copies):
+        if (self.pages > 0):
+            self.pages += copies
+            return "HP-LaserJet-p2015dn-right"
+        else:
+            self.pages -= copies
+            return "HP-LaserJet-p2015dn-left"
+```
+There is a `DeterminePRinterForJob` function that determines which
+printer in the SCE to send the job to. This allows us to balance
+the printing so we do not have to constantly refill a printer.
+
+### Connecting to Server
 ```python
 def serve():
     server = grpc.server(futures.ThreadPoolExecutor(max_workers=10))
@@ -57,7 +170,7 @@ The two printers currently found in SCE are both
 [HP LaserJet 
 P2015DN](https://www.amazon.com/HP-CB368A-ABU-LaserJet-P2015DN/dp/B000JEDWTI).
 
-### Protos Used
+## Protos Used
 Inside of `print.proto`, we can see the `PrintRequest` protobuf defined below:
 ```proto
 message PrintRequest{
@@ -85,7 +198,7 @@ message PrintResponse{
 The only field of `PrintRequest` is `message` which either contains a 
 confirmation or an error if the print job finished.
 
-### RPC services
+## RPC services
 RPC stands for remote procedure call. 
 It is similar to a function call to a function that is 
 implemented elsewhere. 
@@ -97,20 +210,20 @@ while the data is sent through our front end in nodejs.
 [This website](https://www.semantics3.com/blog/a-simplified-guide-to-grpc-in-python-6c4e25f0c506/) 
 gives a well documented explantion of RPC's and how to start using them.
 
-### LPD Printing
+## LPD Printing
 LPD printing is the main protocol used in the printers in the SCE. 
 Printing is controlled through a bash command `lp`, as seen in
-this function in `printme.py`. 
+this function in `printing_server.py`. 
 ```
-def PrintMe(raw, d="HP-LaserJet-p2015dn", n=1, options={}):
+def SendRequestToPrinter(self, encoded_file, copies=1, options={}):
 ```
-`PrintMe` takes in raw pdf data and creates a temporary file out of it.
+`SendRequestToPrinter` takes in raw pdf data and creates a temporary file out of it.
 Then, it uses its other parameters to determine where, how many, and
 how the file should be printed. Finally, the temporary file is 
 deleted. 
 A possible resulting command would be 
 ```
-lp -n 1 -o sides=one-sided -d HP-LaserJet-p2015dn JerryLeeResume.pdf
+lp -n 1 -o sides=one-sided -d HP-LaserJet-p2015dn sample.pdf
 ```
 Breaking down this command: 
 
@@ -119,9 +232,7 @@ Breaking down this command:
 2. **-o**: This represents options. 
 In our code, we have a dictionary of options to choose from, like `sides` and `page-ranges`.
 3. **-d**: This represents the destination printer.
-4. **JerryLeeResume.pdf**: This is my resume, 
-and if you are a recuiter, please download and read it.
-This was used as test pdf to print.
+4. **sample.pdf**: This is the PDF file that will be sent to the printer.
 
 To understand more about LPD, type in `man lp` in terminal or visit
 the [LP Manual Page](https://www.cups.org/doc/man-lp.html).
