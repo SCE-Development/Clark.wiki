@@ -1,7 +1,6 @@
   * [Home](https://github.com/SCE-Development/Core-v4/wiki)
   * [Getting Set Up](https://github.com/SCE-Development/Core-v4/wiki/Getting-Started)
-    * [MacOS & Linux](https://github.com/SCE-Development/Core-v4/wiki/Overview)
-    * [Windows](https://github.com/SCE-Development/Core-v4/wiki/Overview)
+    * [Overview](https://github.com/SCE-Development/Core-v4/wiki/Overview)
     * [Code of Conduct](https://github.com/SCE-Development/Core-v4/wiki/Code-of-Conduct)
   * [Contributing](https://github.com/SCE-Development/Core-v4/wiki/Your-First-Component)
     * [Code Structure](https://github.com/SCE-Development/Core-v4/wiki/Our-Code-Structure)
