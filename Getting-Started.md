@@ -5,7 +5,7 @@ To download and set up the repo, simply copy and paste this into your terminal.
 ```
 git clone https://github.com/SCE-Development/Core-v4.git
 cd Core-v4
-npm install
+npm install && npm run server-install
 ```
 If you find that git is not installed, you can [install it here](https://git-scm.com/downloads).
 
