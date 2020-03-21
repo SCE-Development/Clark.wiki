@@ -10,7 +10,7 @@ npm install && npm run server-install
 If you find that git is not installed, you can [install it here](https://git-scm.com/downloads).
 
 ## Running setup.py
-Core-v4 makes use of the [printingRPC repository](https://github.com/jerrylee17/printingRPC) to print paper and write to the LED sign. Running `setup.py` takes care of setting the repo up for you. Ensure you have python3 installed and run the script with:
+Core-v4 makes use of the [SCE-RPC repository](https://github.com/jerrylee17/printingRPC) to print paper and write to the LED sign. Running `setup.py` takes care of setting the repo up for you. Ensure you have python3 installed and run the script with:
 ```sh
 # if macOS or linux:
 python3 setup.py
