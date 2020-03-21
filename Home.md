@@ -22,6 +22,6 @@ The goal of this homepage is to help contributors better understand our infrastr
 </a>
 
 ### [How the LED Sign Works](https://github.com/SCE-Development/SCE-RPC/wiki/How-the-LED-Sign-Works)
-<a href="https://github.com/SCE-Development/SCE-RPC/wiki/How-Writing-to-the-LED-Sign-Works">
+<a href="https://github.com/SCE-Development/SCE-RPC/wiki/How-the-LED-Sign-Works">
 <img src="https://www.meme-arsenal.com/memes/fb6d885b0a7627833140126e567f46d6.jpg" alt="karen" width="200"/>
 </a>
