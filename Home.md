@@ -21,7 +21,7 @@ The goal of this homepage is to help contributors better understand our infrastr
 <img src="https://vignette.wikia.nocookie.net/spongebob/images/1/1d/The_Krabby_Kronicle_047.jpg/revision/latest/top-crop/width/360/height/450?cb=20150528030134" als="printing" width="200"/>
 </a>
 
-### [How the LED Sign Works](https://github.com/SCE-Development/Core-v4/wiki/How-Writing-to-the-LED-Sign-Works)
-<a href="https://github.com/SCE-Development/Core-v4/wiki/How-Writing-to-the-LED-Sign-Works">
+### [How the LED Sign Works](https://github.com/SCE-Development/SCE-RPC/wiki/How-the-LED-Sign-Works)
+<a href="https://github.com/SCE-Development/SCE-RPC/wiki/How-Writing-to-the-LED-Sign-Works">
 <img src="https://www.meme-arsenal.com/memes/fb6d885b0a7627833140126e567f46d6.jpg" alt="karen" width="200"/>
 </a>
