@@ -6,5 +6,3 @@
   * [Contributing](https://github.com/SCE-Development/Core-v4/wiki/Your-First-Component)
     * [Code Structure](https://github.com/SCE-Development/Core-v4/wiki/Our-Code-Structure)
     * [RPC](https://github.com/SCE-Development/Core-v4/wiki/RPC)
-      * [Printing](https://github.com/SCE-Development/Core-v4/wiki/How-Printing-Works)
-      * [LED Sign](https://github.com/SCE-Development/Core-v4/wiki/How-Writing-to-the-LED-Sign-Works)
