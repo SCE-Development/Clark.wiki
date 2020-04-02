@@ -9,7 +9,7 @@ $ git rebase dev
 $ git push origin <your branch> --force
 ```
 
-## When I do `git pull origin dev` I see errors. Help!
+### When I do `git pull origin dev` I see errors. Help!
 To fix this, first make sure you are on the dev branch. Run the commands below:
 ```bash
 $ git fetch origin dev
