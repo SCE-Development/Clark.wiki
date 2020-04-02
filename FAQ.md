@@ -33,3 +33,14 @@ $ git reset --hard origin/dev
 ![image](https://user-images.githubusercontent.com/36345325/78213701-428a4480-7468-11ea-94c7-b46f1cb565c0.png)
 
 2. That isn't the actual error. Scroll up you'll find the real issue with the test.
+
+# `Module not found`. Help!
+![image](https://user-images.githubusercontent.com/36345325/78295403-f202fd80-74e0-11ea-96c2-3090b2cdcd81.png)
+
+You are missing a dependency. Install it with `npm install && npm run server-install`.
+
+# cannot resolve file `../config`. What do I do??
+![image](https://user-images.githubusercontent.com/36345325/78295710-6ccc1880-74e1-11ea-8e34-e9d04e48daa3.png)
+
+You need to run `python setup.py` to generate this file.
+
