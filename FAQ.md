@@ -44,3 +44,20 @@ You are missing a dependency. Install it with `npm install && npm run server-ins
 
 You need to run `python setup.py` to generate this file.
 
+## How do I squash commits?
+First make sure your dev branch is updated with these commands
+```bash
+$ git status # make sure you dont have any uncommitted changes
+$ git checkout dev
+$ git pull origin dev
+```
+Then, rebase your branch with dev
+```bash
+$ git checkout <your branch>
+$ git rebase -i dev
+```
+Here, a text editor should pop up. Change all but the top `pick` keyword to `s` to squash your commits. Save the file and resolve the merge conflicts. When the squash command is finished, force push to origin.
+```bash
+$ git push origin <your branch> --force
+```
+
