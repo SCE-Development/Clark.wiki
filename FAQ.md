@@ -16,7 +16,7 @@ $ git rebase dev
 
 3. If you see `x commits behind dev` like below, you need you run the steps to update your branch above.
 
-![image](https://user-images.githubusercontent.com/36345325/78213603-0e168880-7468-11ea-8942-a7e0a66e84ab.png)
+![image](https://user-images.githubusercontent.com/36345325/78213779-71a0b600-7468-11ea-9c62-e3d35ebd1f77.png)
 
 # A test failed. How can I find the problem?
 1. A failed test case often looks like below:
