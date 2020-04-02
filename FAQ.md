@@ -6,6 +6,15 @@ $ git checkout dev
 $ git pull origin dev
 $ git checkout <your branch>
 $ git rebase dev
+$ git push origin <your branch> --force
+```
+
+## When I do `git pull origin dev` I see errors. Help!
+To fix this, first make sure you are on the dev branch. Run the commands below:
+```bash
+$ git fetch origin dev
+$ git reset --hard origin/dev
+# continue with the git checkout <your branch> step above
 ```
 
 # How do I check if my branch is up to date?
