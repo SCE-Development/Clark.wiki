@@ -49,7 +49,11 @@ You need to run `python setup.py` to generate this file.
 ```bash
 $ git rebase -i dev
 ```
-2. Here, a text editor should pop up. Change all but the top `pick` keyword to `s` to squash your commits. An example of this file is shown below.
+2. Here, a text editor (typically vim) should pop up. 
+
+Small lesson on vim: press `i` to enter insert mode (normal document editing) and press `esc` to enter command mode. To edit the text, press `i` and use the arrow keys to navigate around and backspace to delete characters. To save your work, you need to go back to command mode by pressing `esc`. Then, type `:wq` to save the editor. [A small cheatsheet can be found here](https://www.fprintf.net/vimCheatSheet.html)
+
+Change all but the top `pick` keyword to `s` to squash your commits. An example of this file is shown below.
 
 ![](https://cdn.discordapp.com/attachments/678026288916725810/695384486346489948/unknown.png)
 
