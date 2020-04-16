@@ -65,8 +65,8 @@ $ git push origin <your branch> --force
 ## My TravisCI failed but the tests worked on my machine! What happened?
 [This is a TravisCI problem.](https://docs.travis-ci.com/user/common-build-problems/) Just click on the `details` to view more details on the build. Then, click on `the build` and then `restart build`. Screenshots can be seen below. 
 
-Click `the build` here
+##### Click `the build` here
 ![](https://media.discordapp.net/attachments/693698635988336691/700232020617461861/unknown.png)
 
-Click `restart build` here
+##### Click `restart build` here
 ![](https://media.discordapp.net/attachments/693698635988336691/700232059016445962/unknown.png)
