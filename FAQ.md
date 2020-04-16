@@ -62,3 +62,7 @@ Change all but the top `pick` keyword to `s` to squash your commits. An example 
 $ git push origin <your branch> --force
 ```
 
+## My TravisCI failed but the tests worked on my machine! What happened?
+[This is a TravisCI problem.](https://docs.travis-ci.com/user/common-build-problems/) Just click on the `details` to view more details on the build. Then, click on `the build` and then `restart build`. Screenshots can be seen below. 
+![](https://media.discordapp.net/attachments/693698635988336691/700232020617461861/unknown.png)
+![](https://media.discordapp.net/attachments/693698635988336691/700232059016445962/unknown.png)
