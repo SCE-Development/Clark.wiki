@@ -11,6 +11,9 @@ This is code than runs strictly on the browser. In this project, all of the code
 ## Connecting React Components to the Backend
 - React components call on functions defined in [`src/APIFunctions`](https://github.com/SCE-Development/Core-v4/tree/dev/src/APIFunctions) which then send requests to the API endpoints.
 - This abstracts `axios` POST and GET requests
+- Below is an example of how our code for our Event service is structured.
+![Browser-Code](https://user-images.githubusercontent.com/36345325/82759772-3a81bd80-9da4-11ea-99fa-9829ac7f2c47.png)
+
 
 # SCE Web Server
 This is code than runs strictly in the "backend." In this project, all of the code is found in [`api/routes`](https://github.com/SCE-Development/Core-v4/tree/dev/api/routes)
