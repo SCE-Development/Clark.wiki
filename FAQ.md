@@ -76,8 +76,8 @@ Your code is bad
 
 ## How do I review dependabot?
 If it fails travis, rerun the travis test and it if fails again, dont bother testing it.
-1. git checkout -b dependabot/<dependabot branch>
-1. git pull
+1. `git checkout -b dependabot/<dependabot branch>`
+1. `git pull`
 1. search the package within the files to see what pages use them
 1. Test them on localhost:3000
 1. If no error, approve. Otherwise, make a comment
