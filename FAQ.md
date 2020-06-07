@@ -74,10 +74,9 @@ Your code is bad
 ##### Click `restart build` here
 ![](https://media.discordapp.net/attachments/693698635988336691/700232059016445962/unknown.png)
 
-## How do I review dependabot?
-If it fails travis, rerun the travis test and it if fails again, dont bother testing it.
+## How do I review a Dependabot PR?
+If it fails travis, rerun the travis test and it if fails again, close the PR. Otherwise:
 1. `git checkout -b dependabot/<dependabot branch>`
 1. `git pull`
-1. search the package within the files to see what pages use them
-1. Test them on localhost:3000
-1. If no error, approve. Otherwise, make a comment
+1. Run the website [like this](https://github.com/SCE-Development/Core-v4/wiki/Getting-Started#frontend-and-mongodb)
+1. If the website pops up without an issue, approve. Otherwise, make a comment with a screenshot on the error.
