@@ -1,5 +1,5 @@
 # Architecture Diagram
-[![sce-architecture](https://lh3.googleusercontent.com/d/1Nv3s4tSsH90ZqHH9IyoCliWXT1ybQKWs=s2800)](https://drive.google.com/file/d/1hQVKZF05u59gwPS6oHOnUAOQyM8hHgc8/view?usp=sharing)
+[![sce-architecture](https://media.discordapp.net/attachments/622584718898102272/717423391224889415/SCE_Website_Architecture_2.png?width=954&height=666)
 
 # User
 This is code than runs strictly on the browser. In this project, all of the code is found in [`src/`](https://github.com/SCE-Development/Core-v4/tree/dev/src)
