@@ -15,7 +15,22 @@ This is code than runs strictly on the browser. In this project, all of the code
 ![Browser-Code](https://user-images.githubusercontent.com/36345325/82760162-a107db00-9da6-11ea-907e-bec5cba4f969.png)
 
 # SCE Web Server
-This is code than runs strictly in the "backend." In this project, all of the code is found in [`api/routes`](https://github.com/SCE-Development/Core-v4/tree/dev/api/routes)
+This is code than runs strictly in the "backend." We can see that the Web Server is spread accross the diagram, which represents our microservices.
+
+## Email Server
+This service is responsible for interacting with Google Cloud APIs. The code for this server can be found in [`api/mailer/`](https://github.com/SCE-Development/Core-v4/tree/dev/api/mailer/). [`api/mailer/mailer.js`](https://github.com/SCE-Development/Core-v4/blob/dev/api/mailer/mailer.js) holds the Express.js endpoints to this microservice and [`api/mailer/SceGoogleApiHandler.js`](https://github.com/SCE-Development/Core-v4/blob/dev/api/mailer/SceGoogleApiHandler.js) is a class responsible for handling tokens from Google and invoking cloud services.
+
+## Logging Server
+This microservice interacts with all of the other microservices to store error information. The Express endpoints for this service can be found in [`api/logging`](https://github.com/SCE-Development/Core-v4/tree/dev/api/logging). We also store information related to sign messages and to call on this service from other services, [`api/util/logging-helpers.js`](https://github.com/SCE-Development/Core-v4/blob/dev/api/util/logging-helpers.js) is used.
+
+In the future the logging server when given a more serious error should send an email via the Email server to alert officers of something breaking. Furthermore, printing analytics will be stored using this service to help us understand the usage of our printers.
+
+## Main Endpoint Server
+This service contains the majority of our backend code. This includes member, officer, event and 3D print request management. The Express endpoints for this service can be found in 
+[`api/routes`](https://github.com/SCE-Development/Core-v4/tree/dev/api/routes).
+
+## RPC Client Server
+For information on this, please check out the SCE-RPC wiki [code structure page](https://github.com/SCE-Development/SCE-RPC/wiki).
 
 ## MongoDB
 - MongoDB models for our data is located in [`api/models`](https://github.com/SCE-Development/Core-v4/tree/dev/api/models)
@@ -26,7 +41,7 @@ This is code than runs strictly in the "backend." In this project, all of the co
 - These endpoints receive HTTP requests from the User, made from functions in the [`src/APIFunctions`](https://github.com/SCE-Development/Core-v4/tree/dev/src/APIFunctions) directory.
 
 # RPC Server
-To connect other peripherals to our website such as the printer and LED sign we make use of a separate repository, [`jerrylee17/printingRPC`](https://github.com/jerrylee17/printingRPC). The server that manages print jobs and messages to the sign is written in Python and uses RPCs to communicate with our web server. To read more about how they work in detail, consider checking out [How Printing Works](https://github.com/SCE-Development/Core-v4/wiki/How-Printing-Works) and [How Writing to the LED Sign Works](https://github.com/SCE-Development/Core-v4/wiki/How-Writing-to-the-LED-Sign-Works) in this wiki.
+For information on this, please check out the SCE-RPC wiki [code structure page](https://github.com/SCE-Development/SCE-RPC/wiki).
 
 ## Example Workflow
 1. Write an API Endpoint.
