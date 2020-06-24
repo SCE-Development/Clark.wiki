@@ -78,5 +78,7 @@ Your code is bad
 If it fails travis, rerun the travis test and it if fails again, close the PR. Otherwise:
 1. `git checkout -b dependabot/<dependabot branch>`
 1. `git pull`
+1. delete `node_modules/`
+1. `npm install`
 1. Run the website [like this](https://github.com/SCE-Development/Core-v4/wiki/Getting-Started#frontend-and-mongodb)
 1. If the website pops up without an issue, approve. Otherwise, make a comment with a screenshot on the error.
