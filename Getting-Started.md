@@ -51,7 +51,7 @@ After some time, the application will load in the browser's terminal.
   1. A `token.json` file should be created under `/api/config/` and you're now good to go, let's see your authorization token being used.
   1. In a terminal window use the command:
       ```
-      npm run build && NODE_ENV=production node server.js
+      NODE_ENV=production npm run server
       ```
   1. Create an account with a fake email.
       - ![fake-email](https://user-images.githubusercontent.com/36345325/83361021-68ce4280-a33a-11ea-8c4b-ab12140fab6c.png)
