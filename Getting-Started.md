@@ -38,8 +38,8 @@ npm start
 After some time, the application will load in the browser's terminal.
 
 ## Setting Up Mailer
-  1. Move `config.example.js` to `config.js` in `/api/config/`
-  1. Open a terminal window and run 
+  1. Move `config.example.js` to `config.js` in `/api/config/`.
+  1. Open a terminal window and run:
       ```
       npm run generate-token
       ```
@@ -48,8 +48,8 @@ After some time, the application will load in the browser's terminal.
       - ![api-credentials](https://user-images.githubusercontent.com/36345325/83360935-d2018600-a339-11ea-8650-a28bc4c18ba7.png) ![api-credentials](https://user-images.githubusercontent.com/42355738/87125753-e0e42e00-c23f-11ea-8ba7-b4c53bd91424.png)
   1. The third step will prompt you to visit a link and get an auth code. You'll need to first authorize your GCP project, then copy the value in this text input, paste it into the server terminal and hit enter. 
       - ![image](https://user-images.githubusercontent.com/36345325/83361205-d6c73980-a33b-11ea-8d69-24b1fa0898e8.png)
-  1. A `token.json` file should be created under `/api/config/` and you're now good to go, let's see your auth token being used
-  1. In a terminal window use the command
+  1. A `token.json` file should be created under `/api/config/` and you're now good to go, let's see your authorization token being used.
+  1. In a terminal window use the command:
       ```
       npm run build && NODE_ENV=production node server.js
       ```
