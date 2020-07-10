@@ -38,18 +38,23 @@ npm start
 After some time, the application will load in the browser's terminal.
 
 ## Setting Up Mailer
-  1. Move config.example.js to config.js in /api/config/
-  1. Obtain the client secret and ID keys from [https://console.cloud.google.com/](https://console.cloud.google.com/) under the API Credentials section ![api-credentials](https://user-images.githubusercontent.com/36345325/83360935-d2018600-a339-11ea-8650-a28bc4c18ba7.png)
-  1. Login into the Oauth2 playground at: https://developers.google.com/oauthplayground/
-  1. Select GMAIL API v1 -> https://mail.google.com and press Authorize APIs. It will prompt you to login to the sce.sjsu@gmail.com to authorize the API  ![authorize-gmail-api](https://user-images.githubusercontent.com/36345325/83360953-fc534380-a339-11ea-99bb-8dcb63fe5396.png)
-  1. When the view changes to the second step, click the gear icon and then the checkbox for "Use your own auth credentials" ![own-credentials](https://user-images.githubusercontent.com/36345325/83360994-39b7d100-a33a-11ea-9d73-7921e456bf7e.png)
-  1. Paste in the client ID and client secret and submit it
-  1. Copy the Refresh Token into the REFRESH_TOKEN area in config.js
-  1. In a terminal window use the command `npm run build && NODE_ENV=production node server.js`
-  1. Create an account with a fake email. ![fake-email](https://user-images.githubusercontent.com/36345325/83361021-68ce4280-a33a-11ea-8c4b-ab12140fab6c.png)
-  1. After submitting the application, go back to your running server instance and visit the link it prompts you to ![server-prompt](https://user-images.githubusercontent.com/36345325/83361192-b8613e00-a33b-11ea-9fe3-4c22752df856.png)
-  1. Copy the value in this text input, and paste it into the server terminal and hit enter. ![image](https://user-images.githubusercontent.com/36345325/83361205-d6c73980-a33b-11ea-8d69-24b1fa0898e8.png)
-  1. A token.json file should be created under /api/config/ and you're now good to go
+  1. Move `config.example.js` to `config.js` in `/api/config/`
+  1. Open a terminal window and run 
+      ```
+      npm run generate-token
+      ```
+  1. Before anything, you must have a GCP project setup. The first 2 steps will prompt you for Client ID & Secret keys, obtain from [https://console.cloud.google.com/](https://console.cloud.google.com/) under the API Credentials section. Some GCP consoles look differently, so the info we need can be found in either of these:
+
+      - ![api-credentials](https://user-images.githubusercontent.com/36345325/83360935-d2018600-a339-11ea-8650-a28bc4c18ba7.png) ![api-credentials](https://user-images.githubusercontent.com/42355738/87125753-e0e42e00-c23f-11ea-8ba7-b4c53bd91424.png)
+  1. The third step will prompt you to visit a link and get an auth code. You'll need to first authorize your GCP project, then copy the value in this text input, paste it into the server terminal and hit enter. 
+      - ![image](https://user-images.githubusercontent.com/36345325/83361205-d6c73980-a33b-11ea-8d69-24b1fa0898e8.png)
+  1. A `token.json` file should be created under `/api/config/` and you're now good to go, let's see your auth token being used
+  1. In a terminal window use the command
+      ```
+      npm run build && NODE_ENV=production node server.js
+      ```
+  1. Create an account with a fake email.
+      - ![fake-email](https://user-images.githubusercontent.com/36345325/83361021-68ce4280-a33a-11ea-8c4b-ab12140fab6c.png)
 
 - Note: you need access into the sce.sjsu@gmail.com email account in order to set this up.
 - Note: If you need to repeat this process, delete any existing token.js file.
