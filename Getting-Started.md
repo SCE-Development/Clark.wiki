@@ -49,7 +49,7 @@ After some time, the application will load in the browser's terminal.
   1. The third step will prompt you to visit a link and get an auth code. You'll need to first authorize your GCP project, then copy the value in this text input, paste it into the server terminal and hit enter. 
       - ![image](https://user-images.githubusercontent.com/36345325/83361205-d6c73980-a33b-11ea-8d69-24b1fa0898e8.png)
   1. A `token.json` file should be created under `/api/config/` and you're now good to go, let's see your authorization token being used.
-  1. In a terminal window use the command:
+  1. In a terminal window use the command: (*make sure you have 2 other terminal windows running the frontend and mongoDB*)
       ```
       NODE_ENV=production npm run server
       ```
