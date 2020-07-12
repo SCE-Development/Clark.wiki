@@ -38,7 +38,7 @@ npm start
 After some time, the application will load in the browser's terminal.
 
 ## Setting Up Mailer
-  1. Move `config.example.js` to `config.js` in `/api/config/`.
+  1. Move `config.example.json` to `config.json` in `/api/config/`.
   1. Open a terminal window and run:
       ```
       npm run generate-token
