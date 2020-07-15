@@ -5,7 +5,8 @@ To download and set up the repo, simply copy and paste this into your terminal.
 ```
 git clone https://github.com/SCE-Development/Core-v4.git
 cd Core-v4
-npm install && npm run server-install
+npm install
+npm run server-install
 ```
 If you find that git is not installed, you can [install it here](https://git-scm.com/downloads).
 
@@ -38,7 +39,8 @@ npm start
 After some time, the application will load in the browser's terminal.
 
 ## Setting Up Mailer
-  1. Move `config.example.json` to `config.json` in `/api/config/`.
+*Pre-requisite: you will need a Google Cloud Platform project setup to complete this section.*
+  1. Create a new `config.json` file in the `/api/config/` directory by simply making a copy of the existing `config.example.json` and renaming it.
   1. Open a terminal window and run:
       ```
       npm run generate-token
@@ -48,13 +50,14 @@ After some time, the application will load in the browser's terminal.
       - ![api-credentials](https://user-images.githubusercontent.com/36345325/83360935-d2018600-a339-11ea-8650-a28bc4c18ba7.png) ![api-credentials](https://user-images.githubusercontent.com/42355738/87125753-e0e42e00-c23f-11ea-8ba7-b4c53bd91424.png)
   1. The third step will prompt you to visit a link and get an auth code. You'll need to first authorize your GCP project, then copy the value in this text input, paste it into the server terminal and hit enter. 
       - ![image](https://user-images.githubusercontent.com/36345325/83361205-d6c73980-a33b-11ea-8d69-24b1fa0898e8.png)
-  1. A `token.json` file should be created under `/api/config/` and you're now good to go, let's see your authorization token being used.
-  1. In a terminal window use the command: (*make sure you have 2 other terminal windows running the frontend and mongoDB*)
+  1. A `token.json` file should be created under `/api/config/` and you're now good to go, let's see your authorization token being used. In a terminal window use the command: (*make sure you have 2 other terminal windows running the frontend and mongoDB*)
       ```
       NODE_ENV=production npm run server
       ```
   1. Create an account with a fake email.
       - ![fake-email](https://user-images.githubusercontent.com/36345325/83361021-68ce4280-a33a-11ea-8c4b-ab12140fab6c.png)
+  1. If you are taken to the confirmation page saying "Your application has submitted!", then you're good to go. 
+      - *Since signing up with a fake email, you won't be able to see the actual verification email.*
 
 - Note: you need access into the sce.sjsu@gmail.com email account in order to set this up.
 - Note: If you need to repeat this process, delete any existing token.js file.
