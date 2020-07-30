@@ -27,16 +27,27 @@ npm run frontend
 ```
 Shortly after, a window in your browser will open with the website on `localhost:3000`.
 
-### Frontend and MongoDB
+### Frontend, Backend and MongoDB
 To get our database up and running, you can first run MongoDB with:
 ```
 mongod
 ```
-In a new terminal window or tab, run the application with the command below:
+In another new terminal window or tab, run the application with the command below:
+```
+npm run server
+```
+In yet another new terminal window or tab, run the application with the command below:
 ```
 npm start
 ```
 After some time, the application will load in the browser's terminal.
+
+## Creating an Account
+1. In the topmost directory of `Core-v4`, run
+```
+npm run create-user
+```
+Follow the prompts and if the website is running from the steps above, you should be able to login with this created account.
 
 ## Setting Up Mailer
 *Pre-requisite: you will need a Google Cloud Platform project setup to complete this section.*
