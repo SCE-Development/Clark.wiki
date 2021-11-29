@@ -17,11 +17,11 @@ This is code than runs strictly on the browser. In this project, all of the code
 # SCE Web Server
 This is code than runs strictly in the "backend." We can see that the Web Server is spread accross the diagram, which represents our microservices.
 
-## Email Server
-This service is responsible for interacting with Google Cloud APIs. The code for this server can be found in [`api/mailer/`](https://github.com/SCE-Development/Core-v4/tree/dev/api/mailer/). [`api/mailer/mailer.js`](https://github.com/SCE-Development/Core-v4/blob/dev/api/mailer/mailer.js) holds the Express.js endpoints to this microservice and [`api/mailer/SceGoogleApiHandler.js`](https://github.com/SCE-Development/Core-v4/blob/dev/api/mailer/SceGoogleApiHandler.js) is a class responsible for handling tokens from Google and invoking cloud services.
+## Cloud API Server
+This service is responsible for interacting with Google Cloud APIs. The code for this server can be found in [`api/mailer/`](https://github.com/SCE-Development/Core-v4/tree/dev/api/mailer/). [`api/cloud_api/routes/mailer.js`](https://github.com/SCE-Development/Core-v4/blob/dev/api/cloud_api/routes/Mailer.js) holds the Express.js endpoints to this microservice and [`api/cloud_api/util/SceGoogleApiHandler.js`](https://github.com/SCE-Development/Core-v4/blob/dev/api/cloud_api/util/SceGoogleApiHandler.js) is a class responsible for handling tokens from Google and invoking cloud services.
 
 ## Logging Server
-This microservice interacts with all of the other microservices to store error information. The Express endpoints for this service can be found in [`api/logging`](https://github.com/SCE-Development/Core-v4/tree/dev/api/logging). We also store information related to sign messages and to call on this service from other services, [`api/util/logging-helpers.js`](https://github.com/SCE-Development/Core-v4/blob/dev/api/util/logging-helpers.js) is used.
+This microservice interacts with all of the other microservices to store error information. The Express endpoints for this service can be found in [`api/logging_api`](https://github.com/SCE-Development/Core-v4/tree/dev/api/logging_api). We also store information related to sign messages and to call on this service from other services, [`api/main_endpoints/util/logging-helpers.js`](https://github.com/SCE-Development/Core-v4/blob/dev/api/main_endpoints/util/logging-helpers.js) is used.
 
 In the future the logging server when given a more serious error should send an email via the Email server to alert officers of something breaking. Furthermore, printing analytics will be stored using this service to help us understand the usage of our printers.
 
