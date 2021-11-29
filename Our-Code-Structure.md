@@ -27,7 +27,7 @@ In the future the logging server when given a more serious error should send an 
 
 ## Main Endpoint Server
 This service contains the majority of our backend code. This includes member, officer, event and 3D print request management. The Express endpoints for this service can be found in 
-[`api/routes`](https://github.com/SCE-Development/Core-v4/tree/dev/api/routes).
+[`api/main_endpoints/`](https://github.com/SCE-Development/Core-v4/tree/dev/api/main_endpoints/).
 
 ## RPC Client Server
 For information on this, please check out the SCE-RPC wiki [code structure page](https://github.com/SCE-Development/SCE-RPC/wiki).
@@ -37,7 +37,7 @@ For information on this, please check out the SCE-RPC wiki [code structure page]
 - These models are imported at the top of API Endpoint files and are used to search, add, edit and delete data in MongoDB.
 
 ## API Endpoints
-- API endpoints can be found in [`api/routes`](https://github.com/SCE-Development/Core-v4/tree/dev/api/routes)
+- API endpoints can be found in [`api/`](https://github.com/SCE-Development/Core-v4/tree/dev/api/)
 - These endpoints receive HTTP requests from the User, made from functions in the [`src/APIFunctions`](https://github.com/SCE-Development/Core-v4/tree/dev/src/APIFunctions) directory.
 
 # RPC Server
