@@ -31,7 +31,7 @@ $ git reset --hard origin/dev
 1. A failed test case often looks like below:
 ![image](https://user-images.githubusercontent.com/36345325/78213701-428a4480-7468-11ea-94c7-b46f1cb565c0.png)
 
-2. That isn't the actual error. Scroll up you'll find the real issue with the test.
+2. That isn't the actual error. Scroll up in the terminal and you'll find the real issue with the test.
 
 ## Help I'm getting this `Module not found` error!
 ![image](https://user-images.githubusercontent.com/36345325/78295403-f202fd80-74e0-11ea-96c2-3090b2cdcd81.png)
