@@ -14,11 +14,15 @@ Ignoring the `Dockerfile`, we see `models`, `routes` and `server.js`. In a nutsh
 
 Let's create our own of the three to understand them in depth!
 
+## Creating a New Directory for Your Server
+In the `api` directory of Core-v4, create a new directory called `animal_api`. This will hold all the code for your server.
+
 ## Creating Your Own Model
 SCE's backend makes use of the Mongoose library for interacting with MongoDB. Below is an example of creating said schema. For further details on schemas, check out the [Mongoose docs](https://mongoosejs.com/docs/guide.html).
 
 Let's say we want to create a collection of different Animals. Each Animal in the collection will store information such as the Name, Description and a lifespan in years. Turning this into a schema, we get:
 
+`api/animal_api/models/Animal.js`
 ```js
 const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
@@ -43,6 +47,76 @@ const AnimalsSchema = new Schema(
 module.exports = mongoose.model('Animals', AnimalsSchema);
 ```
 
+## Defining HTTP Request Handlers
+We now need to define handlers for our MongoDB Collection to create, read, update and delete data. Create a new file called `Animal.js` from a new directory called `routes`, within your `animal_api` directory.
+
+
+```
+
+
+
+### Imports
+At the top of your file, we need to import some predefined variables and libraries.
+`api/animal_api/routes/Animal.js`
+```js
+const express = require('express');
+const router = express.Router();
+const Animal = require('../models/Animal');
+```
+
+The above snippet imports express and the Animal schema we defined above so we can interact with the Animal collection in MongoDB.
+
+
+### Creating Data
+```
+router.post('/createAnimal', (req, res) => {
+  if (!checkIfTokenSent(req)) {
+    return res.sendStatus(FORBIDDEN);
+  } else if (!checkIfTokenValid(req, membershipState.OFFICER)) {
+    return res.sendStatus(UNAUTHORIZED);
+  }
+  const newEvent = new Animal({
+    title: req.body.title,
+    description: req.body.description,
+    rating: !Number.isNaN(Number(req.body.rating)) ? Number(req.body.rating) : undefined,
+  });
+
+  Animal.create(newEvent, (error, post) => {
+    if (error) {
+      return res.sendStatus(BAD_REQUEST);
+    }
+    return res.json(post);
+  });
+});
+```
+
+
+### Reading Data
+```js
+router.get('/getAnimals', (req, res) => {
+  Animal.find()
+    .then(items => res.status(OK).send(items))
+    .catch(error => {
+      res.status(BAD_REQUEST).send({ error, message: 'Getting animals failed' });
+    });
+});
+```
+
+### Updating Data
+
+
+### Deleting Data
+
+
 ## Defining a Server Class
 
 
+## Testing With Postman
+Your `animal_api` directory should now have a layout like:
+```
+├── models
+│   └── Animal.js
+├── routes
+│   └── Animal.js
+└── server.js
+```
