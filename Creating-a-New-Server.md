@@ -126,9 +126,12 @@ router.post('/editAnimal', (req, res) => {
 
 
 ### Deleting Data
+Below is a function that takes an HTTP delete request. It expects one parameter in the JSON body which is the MongoDB ID of the document that is to be deleted.
+
+
 ```js
-router.post('/deleteAnimal', (req, res) => {
-  Animal.deleteOne({ _id: req.body._id })
+router.delete('/deleteAnimal', (req, res) => {
+  Animal.deleteOne({ _id: req.body.id })
     .then(event => {
       console.log(event);
       res.status(OK).json({ event: 'event successfully deleted' });
@@ -172,3 +175,18 @@ Your `animal_api` directory should now have a layout like:
 │   └── Animal.js
 └── server.js
 ```
+
+### Creating a Document
+![image](https://user-images.githubusercontent.com/36345325/145731651-8cb7735a-7469-4cf3-9f6d-355665c79c1d.png)
+
+### Reading all Documents
+![image](https://user-images.githubusercontent.com/36345325/145731908-c9bedf89-625d-4619-b58f-d9082956d258.png)
+
+
+### Updating a Document
+![image](https://user-images.githubusercontent.com/36345325/145732133-8ea4ec5c-73a5-44a1-b8e9-e732382d4e6a.png)
+
+
+### Deleting a Document
+![image](https://user-images.githubusercontent.com/36345325/145732195-f3b9afc8-daa2-4b12-b44b-73aedcd9e8c9.png)
+
