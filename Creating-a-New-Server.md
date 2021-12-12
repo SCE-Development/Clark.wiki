@@ -50,11 +50,6 @@ module.exports = mongoose.model('Animals', AnimalsSchema);
 ## Defining HTTP Request Handlers
 We now need to define handlers for our MongoDB Collection to create, read, update and delete data. Create a new file called `Animal.js` from a new directory called `routes`, within your `animal_api` directory.
 
-
-```
-
-
-
 ### Imports
 At the top of your file, we need to import some predefined variables and libraries.
 `api/animal_api/routes/Animal.js`
@@ -68,17 +63,15 @@ The above snippet imports express and the Animal schema we defined above so we c
 
 
 ### Creating Data
-```
+```js
 router.post('/createAnimal', (req, res) => {
-  if (!checkIfTokenSent(req)) {
-    return res.sendStatus(FORBIDDEN);
-  } else if (!checkIfTokenValid(req, membershipState.OFFICER)) {
-    return res.sendStatus(UNAUTHORIZED);
-  }
+  const { lifespan } = req.body;
+  const numberSent = !Number.isNaN(Number(lifespan));
+
   const newEvent = new Animal({
     title: req.body.title,
     description: req.body.description,
-    rating: !Number.isNaN(Number(req.body.rating)) ? Number(req.body.rating) : undefined,
+    lifespan: numberSent ? Number(lifespan) : undefined,
   });
 
   Animal.create(newEvent, (error, post) => {
@@ -103,12 +96,71 @@ router.get('/getAnimals', (req, res) => {
 ```
 
 ### Updating Data
+```js
+router.post('/editAnimal', (req, res) => {
+  const {
+    title,
+    description,
+    lifespan,
+  } = req.body;
+
+  Animal.findOne({ _id: req.body.id })
+    .then(Animal => {
+      Animal.title = title || Animal.title;
+      Animal.description = description || Animal.description;
+      Animal.lifespan = lifespan || Animal.lifespan;
+      Animal
+        .save()
+        .then(ret => {
+          res.sendStatus(OK);
+        })
+        .catch(error => {
+          res.sendS(BAD_REQUEST);
+        });
+    })
+    .catch(error => {
+      res.sendStatus(NOT_FOUND);
+    });
+});
+```
 
 
 ### Deleting Data
-
+```js
+router.post('/deleteAnimal', (req, res) => {
+  Animal.deleteOne({ _id: req.body._id })
+    .then(event => {
+      console.log(event);
+      res.status(OK).json({ event: 'event successfully deleted' });
+    })
+    .catch(error => {
+      res.status(BAD_REQUEST).send({ error, message: 'deleting event failed' });
+    });
+});
+```
 
 ## Defining a Server Class
+`api/animal_api/server.js`
+
+- talk about class and how it expects an array of endpoints
+
+
+```js
+const { SceHttpServer } = require('../util/SceHttpServer');
+
+function main() {
+  const API_ENDPOINTS = [
+    __dirname + '/routes/Animal.js',
+  ];
+  const animalServer = new SceHttpServer(API_ENDPOINTS, 8084, '/animalapi/');
+  animalServer.initializeEndpoints().then(() => {
+    animalServer.openConnection();
+  });
+}
+
+main();
+
+```
 
 
 ## Testing With Postman
