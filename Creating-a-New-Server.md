@@ -12,7 +12,7 @@ Ignoring the `Dockerfile`, we see `models`, `routes` and `server.js`. In a nutsh
 - `routes` is for defining Express HTTP request handlers
 - `server.js` runs the server itself.
 
-Let's create our own of the three to understand them in depth!
+Let's create our own to understand each in depth!
 
 ## Creating a New Directory for Your Server
 In the `api` directory of Core-v4, create a new directory called `animal_api`. This will hold all the code for your server.
@@ -63,13 +63,14 @@ The above snippet imports express and the Animal schema we defined above so we c
 
 
 ### Creating Data
+The below handler takes a HTTP POST request and adds data from the request into MongoDB (we will test this with postman later). The data is part of `req.body` and has information for each field for the Animal schema. We return the added document if the insert was successful or a 400 (`BAD_REQUEST`) if not.
 ```js
 router.post('/createAnimal', (req, res) => {
   const { lifespan } = req.body;
   const numberSent = !Number.isNaN(Number(lifespan));
 
   const newEvent = new Animal({
-    title: req.body.title,
+    name: req.body.name,
     description: req.body.description,
     lifespan: numberSent ? Number(lifespan) : undefined,
   });
@@ -77,14 +78,16 @@ router.post('/createAnimal', (req, res) => {
   Animal.create(newEvent, (error, post) => {
     if (error) {
       return res.sendStatus(BAD_REQUEST);
+    } else {
+      return res.json(post);
     }
-    return res.json(post);
   });
 });
 ```
 
 
 ### Reading Data
+The below handler takes an HTTP GET request and returns all documents in the Animal collection.
 ```js
 router.get('/getAnimals', (req, res) => {
   Animal.find()
@@ -96,15 +99,19 @@ router.get('/getAnimals', (req, res) => {
 ```
 
 ### Updating Data
+This handler is similar to the `createAnimal` above, but instead of creating a document, it uses the ID of an existing document to update its data. The parameters sent in the request are extracted in the first lines of the function and are used to optionally update each of the document's fields.
+
+
 ```js
 router.post('/editAnimal', (req, res) => {
   const {
     title,
     description,
     lifespan,
+    _id,
   } = req.body;
 
-  Animal.findOne({ _id: req.body.id })
+  Animal.findOne({ _id })
     .then(Animal => {
       Animal.title = title || Animal.title;
       Animal.description = description || Animal.description;
@@ -131,23 +138,25 @@ Below is a function that takes an HTTP delete request. It expects one parameter 
 
 ```js
 router.delete('/deleteAnimal', (req, res) => {
-  Animal.deleteOne({ _id: req.body.id })
-    .then(event => {
-      console.log(event);
-      res.status(OK).json({ event: 'event successfully deleted' });
+  Animal.deleteOne({ _id: req.body._id })
+    .then(result => {
+      if (result.n < 1) {
+        res.sendStatus(NOT_FOUND);
+      } else {
+        res.sendStatus(OK);
+      }
     })
-    .catch(error => {
-      res.status(BAD_REQUEST).send({ error, message: 'deleting event failed' });
+    .catch(() => {
+      res.sendStatus(BAD_REQUEST);
     });
 });
 ```
 
 ## Defining a Server Class
+Before testing our new API, we need to create the server class. This will import the handlers we defined above and attach them to a server listening on a specified port. The below snippet handles such case.
+
+
 `api/animal_api/server.js`
-
-- talk about class and how it expects an array of endpoints
-
-
 ```js
 const { SceHttpServer } = require('../util/SceHttpServer');
 
@@ -155,38 +164,74 @@ function main() {
   const API_ENDPOINTS = [
     __dirname + '/routes/Animal.js',
   ];
-  const animalServer = new SceHttpServer(API_ENDPOINTS, 8084, '/animalapi/');
+  const animalServer = new SceHttpServer(API_ENDPOINTS, 8084, '/animal_api/');
   animalServer.initializeEndpoints().then(() => {
     animalServer.openConnection();
   });
 }
 
 main();
-
 ```
 
+We see 3 parameters being sent to `SceHttpServer`, below is a short explanation of each:
+
+- `API_ENDPOINTS` points to where we defined our request handlers
+- `8084` is the port we want to listen
+- `/animal_api/` is the base of our request endpoints.
+
+This server takes those parameters and generates request URLs following the format of
+
+```
+http://localhost:<port>/<base url>/<API handler file name>/<handler>
+```
+So in the case of our Animal example, the servers handler URLs become:
+```
+http://localhost:8084/Animal/createAnimal
+http://localhost:8084/Animal/getAnimals
+http://localhost:8084/Animal/editAnimal
+http://localhost:8084/Animal/deleteAnimal
+```
 
 ## Testing With Postman
-Your `animal_api` directory should now have a layout like:
+Postman allows us to send HTTP requests in a sandbox environment to our APIs (here is the [download page](https://www.postman.com/downloads/).
+
+Before testing, your `animal_api` directory should now have a layout like:
 ```
-├── models
+animal_api/
+├── models/
 │   └── Animal.js
-├── routes
+├── routes/
 │   └── Animal.js
 └── server.js
 ```
 
 ### Creating a Document
-![image](https://user-images.githubusercontent.com/36345325/145731651-8cb7735a-7469-4cf3-9f6d-355665c79c1d.png)
+Let's add a Dog to our database. Call our create handler with a JSON body of
+
+```json
+{
+    "name": "Dog"
+}
+```
+
+Below is the result. Our code should insert the data and return the created MongoDB document. Notice our description default value worked and since we didn't add a lifespan, the document doesn't have the field!
+
+![image](https://user-images.githubusercontent.com/36345325/145733580-5d713d91-abdf-4175-aff9-2cfb4375c948.png)
+
+Try adding another animal with a description and lifespan and compare the results.
 
 ### Reading all Documents
-![image](https://user-images.githubusercontent.com/36345325/145731908-c9bedf89-625d-4619-b58f-d9082956d258.png)
-
+Let's call our read handler to get all of our Animals in MongoDB. We should get an array of documents like below:
+![image](https://user-images.githubusercontent.com/36345325/145733720-5cbb13b8-4ebf-4978-89aa-773b071c248f.png)
 
 ### Updating a Document
-![image](https://user-images.githubusercontent.com/36345325/145732133-8ea4ec5c-73a5-44a1-b8e9-e732382d4e6a.png)
+Below we update the description of a document, passing in its MongoDB ID.
+![image](https://user-images.githubusercontent.com/36345325/145733799-241d11d4-ce77-407c-883a-14f4b606bc7e.png)
 
+Rerun the read handler above to ensure the data updated.
 
 ### Deleting a Document
-![image](https://user-images.githubusercontent.com/36345325/145732195-f3b9afc8-daa2-4b12-b44b-73aedcd9e8c9.png)
+Below deletes a document by its MongoDB ID. Rerun the read handler above to ensure the data updated.
+
+![image](https://user-images.githubusercontent.com/36345325/145733830-9425e76a-d7f8-4e97-8991-3d2d18203323.png)
 
