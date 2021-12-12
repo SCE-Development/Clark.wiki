@@ -57,6 +57,11 @@ At the top of your file, we need to import some predefined variables and librari
 const express = require('express');
 const router = express.Router();
 const Animal = require('../models/Animal');
+const {
+  OK,
+  BAD_REQUEST,
+  NOT_FOUND
+} = require('../../util/constants').STATUS_CODES;
 ```
 
 The above snippet imports express and the Animal schema we defined above so we can interact with the Animal collection in MongoDB.
@@ -93,7 +98,7 @@ router.get('/getAnimals', (req, res) => {
   Animal.find()
     .then(items => res.status(OK).send(items))
     .catch(error => {
-      res.status(BAD_REQUEST).send({ error, message: 'Getting animals failed' });
+      res.sendStatus(BAD_REQUEST);
     });
 });
 ```
@@ -105,27 +110,26 @@ This handler is similar to the `createAnimal` above, but instead of creating a d
 ```js
 router.post('/editAnimal', (req, res) => {
   const {
-    title,
+    name,
     description,
     lifespan,
     _id,
   } = req.body;
-
   Animal.findOne({ _id })
     .then(Animal => {
-      Animal.title = title || Animal.title;
+      Animal.name = name || Animal.name;
       Animal.description = description || Animal.description;
       Animal.lifespan = lifespan || Animal.lifespan;
       Animal
         .save()
-        .then(ret => {
+        .then(() => {
           res.sendStatus(OK);
         })
-        .catch(error => {
-          res.sendS(BAD_REQUEST);
+        .catch(() => {
+          res.sendStatus(BAD_REQUEST);
         });
     })
-    .catch(error => {
+    .catch(() => {
       res.sendStatus(NOT_FOUND);
     });
 });
@@ -190,6 +194,22 @@ http://localhost:8084/Animal/createAnimal
 http://localhost:8084/Animal/getAnimals
 http://localhost:8084/Animal/editAnimal
 http://localhost:8084/Animal/deleteAnimal
+```
+
+## Registering Server to the SCE Backend
+In [`api/devServer.js`](https://github.com/SCE-Development/Core-v4/blob/dev/api/devServer.js#L6), add a `require` statement to add your Animal server. The file then becomes:
+
+```js
+// This if statement checks if the module was require()'d or if it was run
+// by node server.js. If we are not requiring it and are running it from the
+// command line, we create a server instance and start listening for requests.
+if (typeof module !== 'undefined' && !module.parent) {
+  // Starting servers
+  require('./main_endpoints/server');
+  require('./cloud_api/server');
+  require('./logging_api/server');
+  require('./animal_api/server'); // add this line!
+}
 ```
 
 ## Testing With Postman
