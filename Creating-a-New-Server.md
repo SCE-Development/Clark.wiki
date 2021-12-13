@@ -190,10 +190,10 @@ http://localhost:<port>/<base url>/<API handler file name>/<handler>
 ```
 So in the case of our Animal example, the servers handler URLs become:
 ```
-http://localhost:8084/Animal/createAnimal
-http://localhost:8084/Animal/getAnimals
-http://localhost:8084/Animal/editAnimal
-http://localhost:8084/Animal/deleteAnimal
+http://localhost:8084/animal_api/Animal/createAnimal
+http://localhost:8084/animal_api/Animal/getAnimals
+http://localhost:8084/animal_api/Animal/editAnimal
+http://localhost:8084/animal_api/Animal/deleteAnimal
 ```
 
 ## Registering Server to the SCE Backend
