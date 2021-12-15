@@ -23,7 +23,7 @@ python setup.py
 ### Frontend Only
 To simply run the application's frontend, paste the below command into your terminal.
 ```
-npm run frontend
+npm run start
 ```
 Shortly after, a window in your browser will open with the website on `localhost:3000`.
 
