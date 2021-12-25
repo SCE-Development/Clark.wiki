@@ -1,6 +1,15 @@
 This is a tutorial built on top of [Creating a New Server](https://github.com/SCE-Development/Core-v4/wiki/Creating-a-New-Server). If you aren't sure how our backend works, we recommend checking that link out first!
 
 ## General Layout of an SCE Webpage
+All of our webpages on Core-v4 are organized under the [`src/Pages`](https://github.com/SCE-Development/Core-v4/tree/4a1618b9a9ad1cb2adfb39f1f131a1412e80f8a9/src/Pages) directory. Clicking on the link, you should see the below layout
+![image](https://user-images.githubusercontent.com/36345325/147394654-58a22366-5a0f-44e4-86a6-03b12c9b8311.png)
+
+### Exploration of a Webpage Directory
+In short, to create a webpage on Core-v4, we create a folder in the above directory which contains all related React and CSS files.
+
+For example, to see the code for our Printing page check out [`src/Pages/2DPrinting`](https://github.com/SCE-Development/Core-v4/tree/4a1618b9a9ad1cb2adfb39f1f131a1412e80f8a9/src/Pages/2DPrinting). The layout of React/CSS files is below.
+![image](https://user-images.githubusercontent.com/36345325/147394681-c0b00b59-875e-4cd3-b5ca-f67f8fdfa22f.png)
+
 
 ## Creating a New Directory for your Webpage
 
