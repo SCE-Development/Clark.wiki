@@ -32,7 +32,27 @@ export default function AnimalPage() {
 ## Making the Webpage Accessible from Core-v4
 All of Core-v4's routing is container in [`src/Routing.js`](https://github.com/SCE-Development/Core-v4/blob/b1634aeb0f8808361e75821001aa72531e6d072b/src/Routing.js). This file maps endpoints to the appropriate React components (e.g. `localhost:3000/events` to the event page).
 
+To begin, let's import the React component to `Routes.js`.
+
+```js
+import AnimalPage from './Pages/Animals/Animals';
+```
+
+**Note:** while the function we defined in `Animals.js` was `AnimalPage`, you can import it as whatever you want in `Routes.js`. I decided to call it `AnimalPage` to be consistent.
+
 ### No Authentication
+To access the page without being signed in, add it to the `signedOutRoutes` array like below:
+
+```js
+const signedOutRoutes = [
+  // everything else...
+  { Component: AnimalPage, path: '/animals'},
+],
+```
+
+Now, going to http://localhost:3000/animals will yield the below result.
+![image](https://user-images.githubusercontent.com/36345325/147418616-fab57ed1-67fb-41d7-9b52-8de29c06294f.png)
+
 
 ### With Authentication
 
