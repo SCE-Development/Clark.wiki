@@ -12,10 +12,26 @@ For example, to see the code for our Printing page check out [`src/Pages/2DPrint
 
 
 ## Creating a New Directory for your Webpage
+In the [`src/Pages`](https://github.com/SCE-Development/Core-v4/tree/4a1618b9a9ad1cb2adfb39f1f131a1412e80f8a9/src/Pages) folder, make a directory called `Animals` containing a single js file. The layout can be found below:
+
+```
+Animals/
+└── Animals.js
+```
 
 ## Defining React Component
+Add the below to `Animals.js`, which simply renders a header to the user.
+```jsx
+import React from 'react';
+
+export default function AnimalPage() {
+    return <h1>Welcome to the AnimalPage!!</h1>
+}
+```
 
 ## Making the Webpage Accessible from Core-v4
+All of Core-v4's routing is container in [`src/Routing.js`](https://github.com/SCE-Development/Core-v4/blob/b1634aeb0f8808361e75821001aa72531e6d072b/src/Routing.js). This file maps endpoints to the appropriate React components (e.g. `localhost:3000/events` to the event page).
+
 ### No Authentication
 
 ### With Authentication
