@@ -56,6 +56,8 @@ Now, going to http://localhost:3000/animals will yield the below result.
 
 ### With Authentication
 
+
+
 ## Connecting the Frontend and Backend
 
 ## Adding the Webpage to the navbar
