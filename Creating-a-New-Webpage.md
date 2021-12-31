@@ -55,14 +55,19 @@ Now, going to http://localhost:3000/animals will yield the below result.
 
 
 ### With Authentication
-
+Add the same component to the `signedInRoutes` array ([`src/Routing.js:43`](https://github.com/SCE-Development/Core-v4/blob/ed41b286228c7793680d40e9471aed56767a2848/src/Routing.js#L43).
 
 
 ## Connecting the Frontend and Backend
 
 ## Adding the Webpage to the navbar
+To have your webpage be accessible with a link in the navbar, see the below links.
+
 ### No Authentication
+Add it to `unauthedRoutes` in [`src/Components/Navbar/UserNavbar.js:79`](https://github.com/SCE-Development/Core-v4/blob/ed41b286228c7793680d40e9471aed56767a2848/src/Components/Navbar/UserNavbar.js#L79). When you go to the SCE website, the title with corresponding route should be visible in the navbar.
 
 ### With Authentication
+TODO
 
-### With Authentication as Admin 
+### With Authentication as Admin
+`inAdminNavbar: true`
