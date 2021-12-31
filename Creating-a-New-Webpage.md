@@ -25,7 +25,16 @@ Add the below to `Animals.js`, which simply renders a header to the user.
 import React from 'react';
 
 export default function AnimalPage() {
-    return <h1>Welcome to the AnimalPage!!</h1>
+    return (
+      <div>
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <h1>Welcome to the AnimalPage!!</h1>
+      </div>
+    );
 }
 ```
 
