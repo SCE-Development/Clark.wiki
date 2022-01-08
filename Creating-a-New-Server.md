@@ -1,5 +1,9 @@
 Looking at our architecture diagram on the `Our Code Structure` wiki page ([link](https://github.com/SCE-Development/Core-v4/wiki/Our-Code-Structure#architecture-diagram)), we have different servers running in SCE's backend. "This is complicated 😭! How does it work 🤔?" you ask. The best way to learn is if you create another one on your own.
 
+### Prerequisites
+- [ ] You followed along with this simple express [video](https://www.youtube.com/watch?v=H4c6woZbPKo)
+- [ ] Core-v4 is cloned and set up on your computer (see the "Getting Started" wiki [page](https://github.com/SCE-Development/Core-v4/wiki/Getting-Started)
+
 ## General Layout of an SCE Server
 One of the four servers (as of 12/11/21) is the logging_api (see [`api/logging_api`](https://github.com/SCE-Development/Core-v4/blob/0b7ddfa898c6d3c242ce42154ee7dab2ded6a219/api/logging_api)). Clicking on the link, you should see the below layout
 
