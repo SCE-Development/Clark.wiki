@@ -145,19 +145,20 @@ import AnimalAdmin from './Pages/Animals/AnimalAdmin';
 //...
 
 // inside of signedInRoutes array
-    {
-      Component: AnimalAdmin,
-      path: '/animal-admin',
-      allowedIf: userIsOfficerOrAdmin,
-      redirect: '/',
-      inAdminNavbar: true
-    },
+{
+  Component: AnimalAdmin,
+  path: '/animal-admin',
+  allowedIf: userIsOfficerOrAdmin,
+  redirect: '/',
+  inAdminNavbar: true
+},
 ```
 
 You should create a user with admin access (see the creating an account section on the getting started [wiki](https://github.com/SCE-Development/Core-v4/wiki/Getting-Started#creating-an-account)).
 
 Now, going to http://localhost:3000/animal-admin when signed in as your Admin user, we should see:
 
+![image](https://user-images.githubusercontent.com/36345325/148633001-056011ca-499b-4dba-b42b-364ca25dd808.png)
 
 ## Add Animals from the Admin Component 
 - start with creating form 
@@ -165,10 +166,111 @@ Now, going to http://localhost:3000/animal-admin when signed in as your Admin us
 - form calls apifunction
 
 ### Connecting the Frontend and Backend
+To add Animals from the Admin Component, let's add another function in APIFunctions.
 
-## Demo
-- add animal
-- 
+```js
+export async function createAnimal(newAnimal, token) {
+  let status = new ApiResponse();
+  await axios.post(ANIMAL_API_URL + '/Animal/createAnimal',
+    { ...newAnimal, token }).catch(err => {
+      status.error = true;
+      status.responseData = err;
+    });
+  return status;
+}
+```
+
+## Adding an Animal from the frontend
+Let's add some inputs and a button to add the Animal.
+
+First let's import some pre defined components from Reactstrap at the top of our `AnimalAdmin.js`:
+```js
+import { Container, Col, Row, Input, Button } from 'reactstrap';
+```
+
+Next, let's add some new hooks to keep track of the user's input:
+
+```js
+  const [description, setDescription] = useState();
+  const [title, setTitle] = useState();
+  const [lifespan, setLifespan] = useState();
+```
+
+Finally, lets add some inputs so our react code will look like:
+```js
+import React, { useEffect, useState } from 'react';
+
+import Header from '../../Components/Header/Header';
+import { getAllAnimals } from '../../APIFunctions/Animals';
+import { Container, Row, Col, Input, Button } from 'reactstrap';
+
+export default function AnimalPage() {
+  const [animals, setAnimals] = useState([]);
+  const [description, setDescription] = useState();
+  const [title, setTitle] = useState();
+  const [lifespan, setLifespan] = useState();
+
+  async function getAnimalsFromDB() {
+    const animalsFromDB = await getAllAnimals();
+    if (!animalsFromDB.error) {
+      setAnimals(animalsFromDB.responseData);
+    }
+  }
+
+  useEffect(() => {
+    getAnimalsFromDB();
+  }, []);
+
+  return (
+    <div>
+      <Header title="Welcome to the Animal Admin Page!!" />
+      <Container>
+        <Row className='container' style={{padding: '2em'}}>
+          <Col>
+            <Input placeholder='Title'
+              onChange={e => setTitle(e.target.value)} />
+          </Col>
+          <Col>
+            <Input placeholder='Description'
+              onChange={e => setDescription(e.target.value)} />
+          </Col>
+          <Col>
+            <Input placeholder='Lifespan'
+              onChange={e => setLifespan(e.target.value)} />
+          </Col>
+          <Col>
+            <Button disabled={!title} onClick={() => createDessert({
+              title,
+              description,
+              lifespan,
+            }, props.user.token)}
+            style={{width: '10rem'}}>
+              Submit
+            </Button>
+          </Col>
+        </Row>
+        {animals.map((animal) => (
+          <div>
+            <h1>{animal.name}</h1>
+            <p>description: {animal.description}</p>
+          </div>
+        ))}
+      </Container>
+    </div>
+  );
+}
+```
+
+The inputs should be 
+![image](https://user-images.githubusercontent.com/36345325/148633395-2809e385-20a0-4715-b6e0-9656e95c5f35.png)
+
+![image](https://user-images.githubusercontent.com/36345325/148633651-0976ae63-054c-4e7e-8f0f-fb636c22a3f6.png)
+
+## Editing and Deleting components
+Up until now, everything has been spoon-fed to you. Can you figure out how to edit and delete components from the frontend?
+
+Hint: Turn the data being displayed on the `AnimalAdmin` page into its own component. The edit and delete logic should be implemented there.
+[`src/Pages/Events/EventCard.js`](https://github.com/SCE-Development/Core-v4/blob/9d63494f0fe00d0d4da0a6e27d4f7baf54ba641f/src/Pages/Events/EventCard.js) is a good example.
 
 <!-- END OF TUTORIAL -->
 ## Adding Webpages to the navbar
