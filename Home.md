@@ -18,7 +18,12 @@ The goal of this homepage is to help contributors better understand our infrastr
 
 ### [Backend Tutorial](https://github.com/SCE-Development/Core-v4/wiki/Creating-a-New-Server)
 <a href="https://github.com/SCE-Development/Core-v4/wiki/Creating-a-New-Server">
-<img src="https://c.tenor.com/N0sia9JP9vQAAAAC/drake-future.gif" alt="krusty towers" width="200"/>
+<img src="https://c.tenor.com/N0sia9JP9vQAAAAC/drake-future.gif" alt="life is good" width="200"/>
+</a>
+
+### [Frontend Tutorial](https://github.com/SCE-Development/Core-v4/wiki/Creating-a-New-Webpage)
+<a href="https://github.com/SCE-Development/Core-v4/wiki/Creating-a-New-Webpage">
+<img src="https://c.tenor.com/xmh8S5090-gAAAAC/oh-no-future.gif" alt="life is also good" width="200"/>
 </a>
 
 <!--
