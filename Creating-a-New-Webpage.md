@@ -136,7 +136,23 @@ Let's create an admin page to manage the animals in the database. We must first 
 ```
 
 ### Adding component to routes with Authentication
-Import and add the `AdminAnimals` component to the `signedInRoutes` array ([`src/Routing.js:43`](https://github.com/SCE-Development/Core-v4/blob/ed41b286228c7793680d40e9471aed56767a2848/src/Routing.js#L43)). Let's make the route `anima-admin`.
+Import and add the `AdminAnimals` component to the `signedInRoutes` array ([`src/Routing.js:43`](https://github.com/SCE-Development/Core-v4/blob/ed41b286228c7793680d40e9471aed56767a2848/src/Routing.js#L43)). Let's make the route `animal-admin`.
+It should look something like:
+```js
+// importing the component
+import AnimalAdmin from './Pages/Animals/AnimalAdmin';
+
+//...
+
+// inside of signedInRoutes array
+    {
+      Component: AnimalAdmin,
+      path: '/animal-admin',
+      allowedIf: userIsOfficerOrAdmin,
+      redirect: '/',
+      inAdminNavbar: true
+    },
+```
 
 You should create a user with admin access (see the creating an account section on the getting started [wiki](https://github.com/SCE-Development/Core-v4/wiki/Getting-Started#creating-an-account)).
 
