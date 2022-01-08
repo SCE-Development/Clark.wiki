@@ -55,7 +55,8 @@ const signedOutRoutes = [
 ```
 
 Now, going to http://localhost:3000/animals will yield the below result.
-![image](https://user-images.githubusercontent.com/36345325/148627964-fcf37e4d-1744-4e56-8899-96ae7291c9a5.png)
+![image](https://user-images.githubusercontent.com/36345325/148628032-4c885d23-715b-4865-ba54-c00d2a48caec.png)
+
 
 ## Connecting the Frontend and Backend
 - api function for get
