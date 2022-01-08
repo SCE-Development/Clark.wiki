@@ -24,17 +24,12 @@ Add the below to `Animals.js`, which simply renders a header to the user.
 ```jsx
 import React from 'react';
 
+import Header from '../../Components/Header/Header';
+
 export default function AnimalPage() {
-    return (
-      <div>
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <h1>Welcome to the AnimalPage!!</h1>
-      </div>
-    );
+  return (
+    <Header title="Welcome to the AnimalPage!!" />
+  );
 }
 ```
 
@@ -60,16 +55,33 @@ const signedOutRoutes = [
 ```
 
 Now, going to http://localhost:3000/animals will yield the below result.
-![image](https://user-images.githubusercontent.com/36345325/147418616-fab57ed1-67fb-41d7-9b52-8de29c06294f.png)
-
-
-### With Authentication
-Add the same component to the `signedInRoutes` array ([`src/Routing.js:43`](https://github.com/SCE-Development/Core-v4/blob/ed41b286228c7793680d40e9471aed56767a2848/src/Routing.js#L43).
-
+![image](https://user-images.githubusercontent.com/36345325/148627964-fcf37e4d-1744-4e56-8899-96ae7291c9a5.png)
 
 ## Connecting the Frontend and Backend
+- api function for get
 
-## Adding the Webpage to the navbar
+
+## Creating an Admin Component
+- directory, link to example
+- 
+
+### Adding component to routes with Authentication
+Add the same component to the `signedInRoutes` array ([`src/Routing.js:43`](https://github.com/SCE-Development/Core-v4/blob/ed41b286228c7793680d40e9471aed56767a2848/src/Routing.js#L43).
+- you should create a user with admin access (link to command)
+
+## Add Animals from the Admin Component 
+- start with creating form 
+- then create apifunction
+- form calls apifunction
+
+### Connecting the Frontend and Backend
+
+## Demo
+- add animal
+- 
+
+<!-- END OF TUTORIAL -->
+## Adding Webpages to the navbar
 To have your webpage be accessible with a link in the navbar, see the below links.
 
 ### No Authentication
