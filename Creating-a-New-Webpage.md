@@ -130,12 +130,18 @@ Now, refreshing the server should result with:
 
 
 ## Creating an Admin Component
-- directory, link to example
-- 
+Let's create an admin page to manage the animals in the database. We must first create the admin component, `AdminAnimals.js` inside of `src/Pages/Animals`. For now, copy the same exact React code as our previous component, but change the title in the Header component to:
+```js
+<Header title="Welcome to the Animal Admin Page!!" />
+```
 
 ### Adding component to routes with Authentication
-Add the same component to the `signedInRoutes` array ([`src/Routing.js:43`](https://github.com/SCE-Development/Core-v4/blob/ed41b286228c7793680d40e9471aed56767a2848/src/Routing.js#L43)).
-- you should create a user with admin access (link to command)
+Import and add the `AdminAnimals` component to the `signedInRoutes` array ([`src/Routing.js:43`](https://github.com/SCE-Development/Core-v4/blob/ed41b286228c7793680d40e9471aed56767a2848/src/Routing.js#L43)). Let's make the route `anima-admin`.
+
+You should create a user with admin access (see the creating an account section on the getting started [wiki](https://github.com/SCE-Development/Core-v4/wiki/Getting-Started#creating-an-account)).
+
+Now, going to http://localhost:3000/animal-admin when signed in as your Admin user, we should see:
+
 
 ## Add Animals from the Admin Component 
 - start with creating form 
