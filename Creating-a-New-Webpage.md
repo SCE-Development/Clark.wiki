@@ -113,8 +113,8 @@ export default function AnimalPage() {
     <div>
       <Header title="Welcome to the AnimalPage!!" />
       <Container>
-        {animals.map((animal) => (
-          <div>
+        {animals.map((animal, index) => (
+          <div key={index}>
             <h1>{animal.name}</h1>
             <p>description: {animal.description}</p>
           </div>
@@ -159,11 +159,6 @@ You should create a user with admin access (see the creating an account section 
 Now, going to http://localhost:3000/animal-admin when signed in as your Admin user, we should see:
 
 ![image](https://user-images.githubusercontent.com/36345325/148633001-056011ca-499b-4dba-b42b-364ca25dd808.png)
-
-## Add Animals from the Admin Component 
-- start with creating form 
-- then create apifunction
-- form calls apifunction
 
 ### Connecting the Frontend and Backend
 To add Animals from the Admin Component, let's add another function in APIFunctions.
@@ -249,8 +244,8 @@ export default function AnimalPage() {
             </Button>
           </Col>
         </Row>
-        {animals.map((animal) => (
-          <div>
+        {animals.map((animal, index) => (
+          <div key={index}>
             <h1>{animal.name}</h1>
             <p>description: {animal.description}</p>
           </div>
