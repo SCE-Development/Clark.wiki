@@ -84,6 +84,50 @@ export async function getAllAnimals() {
 }
 ```
 
+## Listing Data from MongoDB
+Let's add some data into MongoDB, you can use Postman for this, see this section from the previous [tutorial](https://github.com/SCE-Development/Core-v4/wiki/Creating-a-New-Server#creating-a-document).
+
+Next, lets update the component to call on the APIFunction and list the data.
+
+```js
+import React, { useEffect, useState } from 'react';
+
+import Header from '../../Components/Header/Header';
+import { getAllAnimals } from '../../APIFunctions/Animals';
+import { Container } from 'reactstrap';
+
+export default function AnimalPage() {
+  const [animals, setAnimals] = useState([]);
+  async function getAnimalsFromDB() {
+    const animalsFromDB = await getAllAnimals();
+    if (!animalsFromDB.error) {
+      setAnimals(animalsFromDB.responseData);
+    }
+  }
+
+  useEffect(() => {
+    getAnimalsFromDB();
+  }, []);
+
+  return (
+    <div>
+      <Header title="Welcome to the AnimalPage!!" />
+      <Container>
+        {animals.map((animal) => (
+          <div>
+            <h1>{animal.name}</h1>
+            <p>description: {animal.description}</p>
+          </div>
+        ))}
+      </Container>
+    </div>
+  );
+}
+```
+
+Now, refreshing the server should result with:
+![image](https://user-images.githubusercontent.com/36345325/148631164-a6e4c97a-1292-4853-9efd-205a5733f6c4.png)
+
 
 ## Creating an Admin Component
 - directory, link to example
