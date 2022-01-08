@@ -134,7 +134,7 @@ Now, refreshing the server should result with:
 - 
 
 ### Adding component to routes with Authentication
-Add the same component to the `signedInRoutes` array ([`src/Routing.js:43`](https://github.com/SCE-Development/Core-v4/blob/ed41b286228c7793680d40e9471aed56767a2848/src/Routing.js#L43).
+Add the same component to the `signedInRoutes` array ([`src/Routing.js:43`](https://github.com/SCE-Development/Core-v4/blob/ed41b286228c7793680d40e9471aed56767a2848/src/Routing.js#L43)).
 - you should create a user with admin access (link to command)
 
 ## Add Animals from the Admin Component 
