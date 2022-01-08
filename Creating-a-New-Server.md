@@ -1,6 +1,6 @@
 Looking at our architecture diagram on the `Our Code Structure` wiki page ([link](https://github.com/SCE-Development/Core-v4/wiki/Our-Code-Structure#architecture-diagram)), we have different servers running in SCE's backend. "This is complicated 😭! How does it work 🤔?" you ask. The best way to learn is if you create another one on your own.
 
-### Prerequisites
+### Before starting this tutorial
 - [ ] You followed along with this simple express [video](https://www.youtube.com/watch?v=H4c6woZbPKo)
 - [ ] Core-v4 is cloned and set up on your computer (see the "Getting Started" wiki [page](https://github.com/SCE-Development/Core-v4/wiki/Getting-Started)
 
