@@ -1,12 +1,12 @@
-# Core-v4 Style Guide
+# Core-v4 Style Guide
 
 ---
 
-# Git
+# Git
 
 ---
 
-## Branch `name/feature/short-description`
+## Branch `name/feature/short-description`
 
 ```
 mike/blogs/logo-fix
