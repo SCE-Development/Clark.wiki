@@ -6,7 +6,7 @@
 
 ---
 
-## Branch `name/feature/short-description`
+## Branch `name/feature/short-description`
 
 ```
 mike/blogs/logo-fix
