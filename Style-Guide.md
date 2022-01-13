@@ -1,4 +1,4 @@
-# Core-v4 Style Guide
+# Core-v4 Style Guide
 
 ---
 
