@@ -42,6 +42,7 @@ ProfileHeader.jsx
 
 ```
 ProfileHeader.css
+
 ProfileHeader.scss
 ```
 
@@ -49,6 +50,7 @@ ProfileHeader.scss
 
 ```
 helper-function.js
+
 header-image.jpg
 ```
 
@@ -64,10 +66,12 @@ header-image.jpg
   
 - singular
   
-  ```
-  myNewDB
-  ```
-  
+
+  ```
+
+  myNewDB
+
+  ```
 
 ## Collection `lowercasenoseparator`
 
@@ -77,16 +81,20 @@ header-image.jpg
   
 - plural
   
-  ```
-  doorcodes
-  inventoryitems
-  ```
-  
+
+  ```
+
+  doorcodes
+
+  inventoryitems
+
+  ```
 
 ## Field `camelCase`
 
 ```
 accessLevel
+
 firstName
 ```
 
@@ -96,11 +104,17 @@ firstName
 
 ```json
 {
+
   "data": {
+
     "firstName": "Jane",
+
     "lastName": "Doe",
+
     "email": "example@email.com"
+
   }
+
 }
 ```
 
@@ -108,9 +122,13 @@ firstName
 
 ```json
 {
+
   "error": {
+
     "message": "Use 8 characters or more for your password"
+
   }
+
 }
 ```
 
@@ -118,10 +136,20 @@ firstName
 
 ```javascript
 try {
+
     const res = await axios.post(...);
+
     const { firstName, lastName, email } = res.data.data;
+
 } catch (err) {
+
     const status = err.response.status;
+
     const { message } = err.response.data.error;
+
 }
 ```
+
+# HTML & CSS
+
+[BEM — Block Element Modifier](http://getbem.com/naming/)
