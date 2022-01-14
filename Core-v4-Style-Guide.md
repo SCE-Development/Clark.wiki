@@ -1,4 +1,4 @@
-# Core-v4 Style Guide
+#
 
 # Git
 
@@ -52,6 +52,8 @@ helper-function.js
 header-image.jpg
 ```
 
+#
+
 # MongoDB
 
 ## Database `camelCaseDB`
@@ -88,88 +90,38 @@ accessLevel
 firstName
 ```
 
-## Branch `name/feature/short-description`
+# API
 
-```
-mike/blogs/logo-fix
-```
+## Success Response Format
 
-#
-
-# Backend Source File
-
-## Folder `kebab-case`
-
-```
-backend/main-endpoints/routes
+```json
+{
+  "data": {
+    "firstName": "Jane",
+    "lastName": "Doe",
+    "email": "example@email.com"
+  }
+}
 ```
 
-## File `kebab-case`
+## Error Response Format
 
-```
-officer-manager.js
-```
-
-# Frontend Source File
-
-## Folder `kebab-case`
-
-```
-frontend/src/pages/printing-analytics
+```json
+{
+  "error": {
+    "message": "Use 8 characters or more for your password"
+  }
+}
 ```
 
-## React File `PascalCase.jsx`
+## How to Read Response With Axios
 
-```
-ProfileHeader.jsx
-```
-
-## Stylesheet `PascalCase`
-
-```
-ProfileHeader.css
-ProfileHeader.scss
-```
-
-## Others `kebab-case`
-
-```
-helper-function.js
-header-image.jpg
-```
-
-# MongoDB
-
-## Database `camelCaseDB`
-
-- `camelCase`
-  
-- append `DB` to the end of the name
-  
-- singular
-  
-
-```
-myNewDB
-```
-
-## Collection `lowercasenoseparator`
-
-- `lowercase`
-  
-- no separators
-  
-- plural
-  
-  ```
-  doorcodes
-  inventoryitems
-  ```
-  
-
-## Field `camelCase`
-
-```
-accessLevel
-firstName
+```javascript
+try {
+    const res = await axios.post(...);
+    const { firstName, lastName, email } = res.data.data;
+} catch (err) {
+    const status = err.response.status;
+    const { message } = err.response.data.error;
+}
 ```
