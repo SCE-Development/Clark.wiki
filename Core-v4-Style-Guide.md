@@ -67,11 +67,9 @@ header-image.jpg
 - singular
   
 
-  ```
-
-  myNewDB
-
-  ```
+```
+myNewDB
+```
 
 ## Collection `lowercasenoseparator`
 
@@ -82,13 +80,10 @@ header-image.jpg
 - plural
   
 
-  ```
-
-  doorcodes
-
-  inventoryitems
-
-  ```
+```
+doorcodes
+inventoryitems
+```
 
 ## Field `camelCase`
 
@@ -150,6 +145,6 @@ try {
 }
 ```
 
-# HTML & CSS
+# HTML & CSS
 
 [BEM — Block Element Modifier](http://getbem.com/naming/)
