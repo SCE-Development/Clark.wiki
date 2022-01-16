@@ -145,7 +145,7 @@ Below is a function that takes an HTTP delete request. It expects one parameter 
 
 
 ```js
-router.delete('/deleteAnimal', (req, res) => {
+router.post('/deleteAnimal', (req, res) => {
   Animal.deleteOne({ _id: req.body._id })
     .then(result => {
       if (result.n < 1) {
