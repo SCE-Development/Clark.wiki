@@ -61,7 +61,7 @@ try {
 
 # PR Description
 
-Use the PR template
+- Use the PR template
 
 # File Naming
 
