@@ -1,106 +1,3 @@
-<insert cool welcome text here ([example](https://github.com/SCE-Development/SCE-CLI/wiki/How-to-Contribute))>
-
-## API Response
-
-## React code
-
-## PR Descriptions
-
-
-## File Naming
-### API
-TODO
-- 
-
-### Frontend
-
-## Misc
-- talk about eslint rules
-- talk about mongodb schema naming
-
----
-everything esle
-## Folder `kebab-case`
-
-```
-backend/main-endpoints/routes
-```
-
-## File `kebab-case`
-
-```
-officer-manager.js
-```
-
-# Frontend Source File
-
-## Folder `kebab-case`
-
-```
-frontend/src/pages/printing-analytics
-```
-
-## React File `PascalCase.jsx`
-
-```
-ProfileHeader.jsx
-```
-
-## Stylesheet `PascalCase`
-
-```
-ProfileHeader.css
-
-ProfileHeader.scss
-```
-
-## Others `kebab-case`
-
-```
-helper-function.js
-
-header-image.jpg
-```
-
-#
-
-# MongoDB
-
-## Database `camelCaseDB`
-
-- `camelCase`
-  
-- append `DB` to the end of the name
-  
-- singular
-  
-
-```
-myNewDB
-```
-
-## Collection `lowercasenoseparator`
-
-- `lowercase`
-  
-- no separators
-  
-- plural
-  
-
-```
-doorcodes
-inventoryitems
-```
-
-## Field `camelCase`
-
-```
-accessLevel
-
-firstName
-```
-
 # API
 
 ## Success Response Format
@@ -153,6 +50,92 @@ try {
 }
 ```
 
-# HTML & CSS
+# React Code
+
+- Use functional component instead of class component
+  
+- Use state hooks
+  
+- Break down components as much as possible
+  
+
+# PR Description
+
+Use the PR template
+
+# File Naming
+
+## Folder `kebab-case`
+
+```
+backend/main-endpoints/routes
+```
+
+## Non React File `kebab-case`
+
+```
+officer-manager.js
+```
+
+## React File `PascalCase.jsx`
+
+```
+ProfileHeader.jsx
+```
+
+## React Stylesheet `PascalCase`
+
+```
+ProfileHeader.css
+
+ProfileHeader.scss
+```
+
+## Others `kebab-case`
+
+```
+helper-function.js
+
+header-image.jpg
+```
+
+# MongoDB
+
+## Database `camelCaseDB`
+
+- `camelCase`
+  
+- append `DB` to the end of the name
+  
+- singular
+  
+
+```
+myNewDB
+```
+
+## Collection `lowercasenoseparator`
+
+- `lowercase`
+  
+- no separators
+  
+- plural
+  
+
+```
+doorcodes
+inventoryitems
+```
+
+## Field `camelCase`
+
+```
+accessLevel
+
+firstName
+```
+
+# HTML & CSS
 
 [BEM — Block Element Modifier](http://getbem.com/naming/)
