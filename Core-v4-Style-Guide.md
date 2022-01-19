@@ -1,10 +1,21 @@
-# GitHub
+<insert cool welcome text here ([example](https://github.com/SCE-Development/SCE-CLI/wiki/How-to-Contribute))>
 
 ## PR Descriptions
 
 
-# Backend Source File
+## File Naming
+### API
+TODO
+- 
 
+### Frontend
+
+## Misc
+- talk about eslint rules
+- talk about mongodb schema naming
+
+---
+everything esle
 ## Folder `kebab-case`
 
 ```
