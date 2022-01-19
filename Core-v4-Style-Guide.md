@@ -1,14 +1,7 @@
-#
+# GitHub
 
-# Git
+## PR Descriptions
 
-## Branch `name/feature/short-description`
-
-```
-mike/blogs/logo-fix
-```
-
-#
 
 # Backend Source File
 
