@@ -77,9 +77,7 @@ Follow the prompts and if the website is running from the steps above, you shoul
 Prerequisites: Find the `AWS-IOT` folder in the shared google drive folder and download it.
 1. Drag and drop the `AWS-IOT` folder into `Core-v4/api/`
 2. Run `npm start`, `npm run server` and `mongod` commands in separate terminals
-3. Login into the website as admin and go to RFID Manager
-4. Plugin ESP32 and have serial monitor open
-5. Create a new RFID user by submitting a name and then scanning a card.
-6. Wait a few seconds and then scan the card again and the serial monitor should receive HTTP code 200 if successful
+3. Login into the website as an admin and go to RFID Manager
+4. Follow the instructions on how to [setup ESP32](https://github.com/SCE-Development/Centauri#readme)
 ## Having trouble?
 Post any relevant screenshots in #development in the SCE Slack and we'll sort it out.
