@@ -257,5 +257,6 @@ Rerun the read handler above to ensure the data updated.
 ### Deleting a Document
 Below deletes a document by its MongoDB ID. Rerun the read handler above to ensure the data updated.
 
-![image](https://user-images.githubusercontent.com/36345325/145733830-9425e76a-d7f8-4e97-8991-3d2d18203323.png)
+![image](https://user-images.githubusercontent.com/36345325/155592578-bd82207d-ab72-483f-ad6a-be22cdba7273.png)
+
 
