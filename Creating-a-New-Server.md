@@ -141,7 +141,7 @@ router.post('/editAnimal', (req, res) => {
 
 
 ### Deleting Data
-Below is a function that takes an HTTP delete request. It expects one parameter in the JSON body which is the MongoDB ID of the document that is to be deleted.
+Below is a function that takes an HTTP post request. It expects one parameter in the JSON body which is the MongoDB ID of the document that is to be deleted.
 
 
 ```js
