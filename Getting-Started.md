@@ -49,7 +49,7 @@ npm run create-user
 ```
 Follow the prompts and if the website is running from the steps above, you should be able to login with this created account.
 
-## Setting Up Mailer
+## Setting Up GMail
 *Pre-requisite: you will need a Google Cloud Platform project setup to complete this section.*
   1. Create a new `config.json` file in the `/api/config/` directory by simply making a copy of the existing `config.example.json` and renaming it.
   1. Open a terminal window and run:
