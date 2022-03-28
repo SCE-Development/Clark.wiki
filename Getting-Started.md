@@ -1,7 +1,11 @@
 ## Cloning the Repository
-Before cloning the repository, follow these steps to [install Node](https://nodejs.org/en/download/) and [install MongoDB](https://docs.mongodb.com/guides/server/install/). Once you have installed both, we can move onto the next steps.
+Before cloning the repository, follow these steps to [install Node](https://nodejs.org/en/download/) and install MongoDB.
 
-To download and set up the repo, simply copy and paste this into your terminal.
+
+### Install MongoDB
+Navigate to the [MongoDB Download Page](https://www.mongodb.com/try/download/community) and select the community server.
+
+Once you have installed the above stuff, we can move onto the next steps. To download and set up the repo, simply copy and paste this into your terminal.
 ```
 git clone https://github.com/SCE-Development/Core-v4.git
 cd Core-v4
