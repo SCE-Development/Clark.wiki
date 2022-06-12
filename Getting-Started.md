@@ -53,7 +53,7 @@ npm run create-user
 ```
 Follow the prompts and if the website is running from the steps above, you should be able to login with this created account.
 
-## Setting Up GMail
+## Setting Up GMail (Skip if you are a new dev member!)
 *Pre-requisite: you will need a Google Cloud Platform project setup to complete this section.*
   1. Create a new `config.json` file in the `/api/config/` directory by simply making a copy of the existing `config.example.json` and renaming it.
   1. Open a terminal window and run:
@@ -77,7 +77,7 @@ Follow the prompts and if the website is running from the steps above, you shoul
 - Note: you need access into the sce.sjsu@gmail.com email account in order to set this up.
 - Note: If you need to repeat this process, delete any existing token.js file.
 
-## Setting up RFID server
+## Setting up RFID server (Skip if you are a new dev member!)
 Prerequisites: Find the `AWS-IOT` folder in the shared google drive folder and download it.
 1. Drag and drop the `AWS-IOT` folder into `Core-v4/api/`
 2. Run `npm start`, `npm run server` and `mongod` commands in separate terminals
