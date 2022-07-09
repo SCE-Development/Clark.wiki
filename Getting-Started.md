@@ -3,8 +3,26 @@ Before cloning the repository, follow these steps to [install Node](https://node
 
 
 ### Install MongoDB
-Navigate to the [MongoDB Download Page](https://www.mongodb.com/try/download/community) and select the community server.
+To do this, we will install docker as it makes running MongoDB really easy.
+- Install for Windows [here](https://docs.docker.com/desktop/windows/install/)
+- Install for Mac [here](https://docs.docker.com/desktop/mac/install/)
+- Install for Linux [here](https://docs.docker.com/desktop/linux/install/)
 
+Ensure docker is installed and you can run `docker ps` in the terminal with no errors.
+
+Next, we need to create a volume for MongoDB to be stored in. Do this with:
+```
+docker volume create mongodb_data
+```
+
+Finally we can run MongoDB with
+```
+docker run -p 27017:27017 -v mongodb_data:/data/db -d mongo:latest
+```
+
+MongoDB will run in the background with port 27017 exposed. To rerun mongo later, you only need to do the `docker run` command.
+
+### Clone Core-v4
 Once you have installed the above stuff, we can move onto the next steps. To download and set up the repo, simply copy and paste this into your terminal.
 ```
 git clone https://github.com/SCE-Development/Core-v4.git
