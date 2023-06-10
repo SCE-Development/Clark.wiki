@@ -1,3 +1,5 @@
+**Note:** This is for running the website with npm. If you are running with the `sce` tool [SCE-CLI](https://github.com/SCE-Development/SCE-CLI/), follow [this backend tutorial](https://github.com/SCE-Development/Clark/wiki/Creating-a-new-Server-(SCE-CLI-Version)) instead.
+
 Looking at our architecture diagram on the `Our Code Structure` wiki page ([link](https://github.com/SCE-Development/Core-v4/wiki/Our-Code-Structure#architecture-diagram)), we have different servers running in SCE's backend. "This is complicated 😭! How does it work 🤔?" you ask. The best way to learn is if you create another one on your own.
 
 ### Before starting this tutorial
