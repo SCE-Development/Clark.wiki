@@ -1,14 +1,23 @@
 ## Cloning the Repository
 Before cloning the repository, follow these steps to [install Node](https://nodejs.org/en/download/).
 
+Clone the SCE dev tool and follow the guide for setup: https://github.com/SCE-Development/SCE-CLI#setup
+
+```
+sce clone c
+
+cd Clark
+
+sce link c
+```
+
 
 ### Running MongoDB
 1. Install docker:
   - Install for Windows [here](https://docs.docker.com/desktop/windows/install/)
   - Install for Mac [here](https://docs.docker.com/desktop/mac/install/)
   - Install for Linux [here](https://docs.docker.com/desktop/linux/install/)
-2. Clone the SCE dev tool and follow the guide for setup: https://github.com/SCE-Development/SCE-CLI#setup
-3. run mongodb with:
+2. run mongodb with:
 ```
 sce run mongo
 ```
