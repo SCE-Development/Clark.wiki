@@ -1,8 +1,8 @@
 ## Cloning the Repository
-Before cloning the repository, follow these steps to [install Node](https://nodejs.org/en/download/) and install MongoDB.
+Before cloning the repository, follow these steps to [install Node](https://nodejs.org/en/download/).
 
 
-### Install MongoDB
+### Running MongoDB
 1. Install docker:
   - Install for Windows [here](https://docs.docker.com/desktop/windows/install/)
   - Install for Mac [here](https://docs.docker.com/desktop/mac/install/)
