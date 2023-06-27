@@ -162,6 +162,8 @@ router.post('/deleteAnimal', (req, res) => {
 });
 ```
 
+**Note:** Be sure to add `module.exports = router` to the bottom of your Dessert file in routes!
+
 ## Defining a Server Class
 Before testing our new API, we need to create the server class. This will import the handlers we defined above and attach them to a server listening on a specified port. The below snippet handles such case.
 
