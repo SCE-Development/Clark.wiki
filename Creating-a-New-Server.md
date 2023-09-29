@@ -86,13 +86,13 @@ router.post('/createAnimal', (req, res) => {
     lifespan: numberSent ? Number(lifespan) : undefined,
   });
 
-  Animal.create(newEvent, (error, post) => {
-    if (error) {
-      return res.sendStatus(BAD_REQUEST);
-    } else {
+  Animal.create(newEvent)
+    .then((post) => {
       return res.json(post);
-    }
-  });
+    })
+    .catch(
+      (error) => res.sendStatus(BAD_REQUEST)
+    );
 });
 ```
 
