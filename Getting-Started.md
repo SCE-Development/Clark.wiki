@@ -1,6 +1,4 @@
 ## Cloning the Repository
-Before cloning the repository, follow these steps to [install Node](https://nodejs.org/en/download/).
-
 Clone the SCE dev tool and follow the guide for setup: https://github.com/SCE-Development/SCE-CLI#setup
 
 ```
@@ -21,18 +19,9 @@ sce link c
 ```
 sce run mongo
 ```
-### Clone Core-v4
-Once you have installed the above stuff, we can move onto the next steps. To download and set up the repo, simply copy and paste this into your terminal.
-```
-git clone https://github.com/SCE-Development/Core-v4.git
-cd Core-v4
-npm install
-npm run server-install
-```
-If you find that git is not installed, you can [install it here](https://git-scm.com/downloads).
 
 ## Running setup.py
-Core-v4 makes use of the [SCE-RPC repository](https://github.com/jerrylee17/printingRPC) to print paper and write to the LED sign. Running `setup.py` takes care of setting the repo up for you. Ensure you have python3 installed and run the script with:
+Ensure you have python3 installed and run the script with:
 ```sh
 # if macOS or linux:
 python3 setup.py
