@@ -37,11 +37,7 @@ npm run start
 ```
 Shortly after, a window in your browser will open with the website on `localhost:3000`.
 
-### Frontend, Backend and MongoDB
-To get our database up and running, you can first run MongoDB with:
-```
-mongod
-```
+### Frontend and Backend
 In another new terminal window or tab, run the application with the command below:
 ```
 npm run server
