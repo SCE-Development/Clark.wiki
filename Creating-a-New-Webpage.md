@@ -28,7 +28,7 @@ export default function AnimalPage() {
   return (
     <div className='m-10'>
       <h1 class="text-4xl font-extrabold leading-none tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-white">
-        Welcome to the Animal Admin Page!!
+        Welcome to the Anima Page!!
       </h1>
     </div>
   );
@@ -57,7 +57,7 @@ const signedOutRoutes = [
 ```
 
 Now, going to http://localhost:3000/animals will yield the below result.
-<img width="1308" alt="image" src="https://github.com/SCE-Development/Clark/assets/36345325/383e0a64-4694-4666-8a66-1bac3e1bdb7b">
+<img width="1304" alt="image" src="https://github.com/SCE-Development/Clark/assets/36345325/62ea0835-6c12-4e3d-b013-342fefb1cfae">
 
 
 
