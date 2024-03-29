@@ -24,11 +24,13 @@ Add the below to `Animals.js`, which simply renders a header to the user.
 ```jsx
 import React from 'react';
 
-import Header from '../../Components/Header/Header';
-
 export default function AnimalPage() {
   return (
-    <Header title="Welcome to the AnimalPage!!" />
+    <div className='m-10'>
+      <h1 class="text-4xl font-extrabold leading-none tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-white">
+        Welcome to the Animal Admin Page!!
+      </h1>
+    </div>
   );
 }
 ```
@@ -55,7 +57,8 @@ const signedOutRoutes = [
 ```
 
 Now, going to http://localhost:3000/animals will yield the below result.
-![image](https://user-images.githubusercontent.com/36345325/148628032-4c885d23-715b-4865-ba54-c00d2a48caec.png)
+<img width="1308" alt="image" src="https://github.com/SCE-Development/Clark/assets/36345325/383e0a64-4694-4666-8a66-1bac3e1bdb7b">
+
 
 
 ## Connecting the Frontend and Backend
