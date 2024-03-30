@@ -206,12 +206,7 @@ export async function createAnimal(newAnimal, token) {
 ## Adding an Animal from the frontend
 Let's add some inputs and a button to add the Animal.
 
-First let's import some pre defined components from Reactstrap at the top of our `AnimalAdmin.js`:
-```js
-import { Container, Col, Row, Input, Button } from 'reactstrap';
-```
-
-Next, let's add some new hooks to keep track of the user's input:
+First, let's add some new hooks to keep track of the user's input:
 
 ```js
   const [description, setDescription] = useState();
