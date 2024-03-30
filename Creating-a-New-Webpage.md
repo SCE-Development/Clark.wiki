@@ -183,7 +183,7 @@ You should create a user with admin access (see the creating an account section 
 
 Now, going to http://localhost:3000/animal-admin when signed in as your Admin user, we should see:
 
-![image](https://user-images.githubusercontent.com/36345325/148633001-056011ca-499b-4dba-b42b-364ca25dd808.png)
+<img width="1308" alt="image" src="https://github.com/SCE-Development/Clark/assets/36345325/a9a5da41-695d-44e4-a419-f9d03b5ebcb5">
 
 ### Connecting the Frontend and Backend
 To add Animals from the Admin Component, let's add another function in APIFunctions.
@@ -212,22 +212,19 @@ Next, let's add some new hooks to keep track of the user's input:
 
 ```js
   const [description, setDescription] = useState();
-  const [title, setTitle] = useState();
+  const [name, setName] = useState();
   const [lifespan, setLifespan] = useState();
 ```
 
 Finally, lets add some inputs so our react code will look like:
 ```js
 import React, { useEffect, useState } from 'react';
+import { getAllAnimals, createAnimal } from '../../APIFunctions/Animals';
 
-import Header from '../../Components/Header/Header';
-import { getAllAnimals } from '../../APIFunctions/Animals';
-import { Container, Row, Col, Input, Button } from 'reactstrap';
-
-export default function AnimalPage() {
+export default function DessertPage(props) {
   const [animals, setAnimals] = useState([]);
   const [description, setDescription] = useState();
-  const [title, setTitle] = useState();
+  const [name, setName] = useState();
   const [lifespan, setLifespan] = useState();
 
   async function getAnimalsFromDB() {
@@ -241,56 +238,94 @@ export default function AnimalPage() {
     getAnimalsFromDB();
   }, []);
 
+  const INPUT_CLASS = 'indent-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-white';
   return (
-    <div>
-      <Header title="Welcome to the Animal Admin Page!!" />
-      <Container>
-        <Row className='container' style={{padding: '2em'}}>
-          <Col>
-            <Input placeholder='Title'
-              onChange={e => setTitle(e.target.value)} />
-          </Col>
-          <Col>
-            <Input placeholder='Description'
-              onChange={e => setDescription(e.target.value)} />
-          </Col>
-          <Col>
-            <Input placeholder='Lifespan'
-              onChange={e => setLifespan(e.target.value)} />
-          </Col>
-          <Col>
-            <Button disabled={!title} onClick={() => createDessert({
-              title,
+    <div className='m-10'>
+      <h1 class="text-4xl font-extrabold leading-none tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-white">
+        Welcome to the Animal Admin Page!!
+      </h1>
+
+      <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 grid-cols-full sm:grid-cols-6">
+        <div className="col-span-full sm:col-span-4">
+          <label htmlFor="name" className='block text-sm font-medium leading-6 text-gray-300'>
+            Animal Name
+          </label>
+          <div className="mt-2">
+            <input
+              type="text"
+              name="name"
+              id="name"
+              placeholder="For example, Dog"
+              value={name}
+              onChange={e => setName(e.target.value)}
+              className={INPUT_CLASS}
+            />
+          </div>
+        </div>
+        <div className="col-span-full sm:col-span-4">
+          <label htmlFor="description" className='block text-sm font-medium leading-6 text-gray-300'>
+            Description
+          </label>
+          <div className="mt-2">
+            <input
+              type="text"
+              name="description"
+              id="description"
+              value={description}
+              onChange={e => setDescription(e.target.value)}
+              className={INPUT_CLASS}
+            />
+          </div>
+        </div>
+        <div className="col-span-full sm:col-span-4">
+          <label htmlFor="lifespan" className='block text-sm font-medium leading-6 text-gray-300'>
+            Lifespan
+          </label>
+          <div className="mt-2">
+            <input
+              type="text"
+              name="lifespan"
+              id="lifespan"
+              value={lifespan}
+              onChange={e => setLifespan(e.target.value)}
+              className={INPUT_CLASS}
+            />
+          </div>
+        </div>
+        <div className="col-span-full sm:col-span-4">
+          <button
+            type="submit"
+            className="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            onClick={() => createAnimal({
+              name,
               description,
               lifespan,
             }, props.user.token)}
-            style={{width: '10rem'}}>
-              Submit
-            </Button>
-          </Col>
-        </Row>
-        {animals.map((animal, index) => (
-          <div key={index}>
-            <h1>{animal.name}</h1>
-            <p>description: {animal.description}</p>
-          </div>
-        ))}
-      </Container>
+          >
+            Save
+          </button>
+        </div>
+      </div>
+
     </div>
   );
 }
 ```
 
 The inputs should be 
-![image](https://user-images.githubusercontent.com/36345325/148633395-2809e385-20a0-4715-b6e0-9656e95c5f35.png)
 
-![image](https://user-images.githubusercontent.com/36345325/148633651-0976ae63-054c-4e7e-8f0f-fb636c22a3f6.png)
+<img width="1312" alt="image" src="https://github.com/SCE-Development/Clark/assets/36345325/212d39ba-c3fb-4d75-9522-0baaf25f1f3f">
+
+
+take the table from the /animals page code, and the admin dashboard should look like:
+
+<img width="1308" alt="image" src="https://github.com/SCE-Development/Clark/assets/36345325/f4979138-f2f5-49a4-9fc7-85701158fd50">
+
 
 ## Editing and Deleting components
 Up until now, everything has been spoon-fed to you. Can you figure out how to edit and delete components from the frontend?
 
 Hint: Turn the data being displayed on the `AnimalAdmin` page into its own component. The edit and delete logic should be implemented there.
-[`src/Pages/Events/EventCard.js`](https://github.com/SCE-Development/Core-v4/blob/9d63494f0fe00d0d4da0a6e27d4f7baf54ba641f/src/Pages/Events/EventCard.js) is a good example.
 
 <!-- END OF TUTORIAL -->
 ## Adding Webpages to the navbar
