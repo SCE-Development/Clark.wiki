@@ -326,6 +326,7 @@ Add the below to the `adminLinks` array in [src/Components/Navbar/AdminNavbar.js
 },
 ```
 
-the sidebar will now have the below element
+the sidebar will now have the below element:
+
 <img width="250" alt="image" src="https://github.com/SCE-Development/Clark/assets/36345325/127b65ba-e7ea-494d-89da-e594a209fa78">
 
