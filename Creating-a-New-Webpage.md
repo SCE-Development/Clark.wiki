@@ -221,7 +221,7 @@ Finally, lets add some inputs so our react code will look like:
 import React, { useEffect, useState } from 'react';
 import { getAllAnimals, createAnimal } from '../../APIFunctions/Animals';
 
-export default function DessertPage(props) {
+export default function AnimalPage(props) {
   const [animals, setAnimals] = useState([]);
   const [description, setDescription] = useState();
   const [name, setName] = useState();
