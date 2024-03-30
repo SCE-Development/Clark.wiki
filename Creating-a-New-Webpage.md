@@ -360,6 +360,7 @@ Add the below to the `adminLinks` array in [src/Components/Navbar/AdminNavbar.js
   ),
 },
 ```
+* go to this [website](https://iconify.design) for cool icons
 
 the sidebar will now have the below element:
 
