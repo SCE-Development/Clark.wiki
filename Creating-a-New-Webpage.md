@@ -297,7 +297,7 @@ Hint: Turn the data being displayed on the `AnimalAdmin` page into its own compo
 To have your webpage be accessible with a link in the navbar, see the below links.
 
 ### No Authentication
-Add it to `unauthedRoutes` in [`src/Components/Navbar/UserNavbar.js:79`](https://github.com/SCE-Development/Core-v4/blob/ed41b286228c7793680d40e9471aed56767a2848/src/Components/Navbar/UserNavbar.js#L79). When you go to the SCE website, the title with corresponding route should be visible in the navbar.
+Add it to `unauthedRoutes` in [`src/Components/Navbar/UserNavbar.js:42`](https://github.com/SCE-Development/Core-v4/blob/b6dee9e3164f8dca197b1067f764be52c5925383/src/Components/Navbar/UserNavbar.js#L42). When you go to the SCE website, the title with corresponding route should be visible in the navbar.
 
 ### On Admin Dashboard
 Add the below to the `adminLinks` array in [src/Components/Navbar/AdminNavbar.js:42](https://github.com/SCE-Development/Clark/blob/a842be2af87808aef894fbc4d998db537dde4525/src/Components/Navbar/AdminNavbar.js#L42)
