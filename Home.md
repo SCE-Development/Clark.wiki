@@ -1,5 +1,5 @@
 ![travis build](https://travis-ci.com/SCE-Development/Core-v4.svg?branch=dev)
-[![discord](https://img.shields.io/discord/622584011629527053)](https://discord.gg/HxsbmFq)
+[![discord](https://img.shields.io/discord/622584011629527053)](https://sce.sjsu.edu/s/discord)
 [![issues](https://img.shields.io/github/issues/SCE-Development/Core-v4)](https://github.com/SCE-Development/Core-v4/issues)
 
 # Welcome to the SCE Website Wiki!
