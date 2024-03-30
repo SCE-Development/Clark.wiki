@@ -185,6 +185,9 @@ Now, going to http://localhost:3000/animal-admin when signed in as your Admin us
 
 <img width="1308" alt="image" src="https://github.com/SCE-Development/Clark/assets/36345325/a9a5da41-695d-44e4-a419-f9d03b5ebcb5">
 
+if you want to add the "Animal Admin" entry to the sidebar as seen above, see [the bottom of this tutorial](https://github.com/SCE-Development/Clark/wiki/Creating-a-New-Webpage#on-admin-dashboard)
+
+
 ### Connecting the Frontend and Backend
 To add Animals from the Admin Component, let's add another function in APIFunctions.
 
