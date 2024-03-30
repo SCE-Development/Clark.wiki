@@ -27,7 +27,7 @@ import React from 'react';
 export default function AnimalPage() {
   return (
     <div className='m-10'>
-      <h1 class="text-4xl font-extrabold leading-none tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-white">
+      <h1 className="text-4xl font-extrabold leading-none tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-white">
         Welcome to the Animal Page!!
       </h1>
     </div>
