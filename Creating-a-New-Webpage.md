@@ -92,7 +92,7 @@ Let's add some data into MongoDB, you can use Postman for this, see this section
 
 Next, lets update the component to call on the APIFunction and list the data.
 
-```js
+```jsx
 import React, { useState, useEffect } from 'react';
 import { getAllAnimals } from '../../APIFunctions/Animals'
 
@@ -156,14 +156,16 @@ Now, refreshing the server should result with:
 
 ## Creating an Admin Component
 Let's create an admin page to manage the animals in the database. We must first create the admin component, `AdminAnimals.js` inside of `src/Pages/Animals`. For now, copy the same exact React code as our previous component, but change the title in the Header component to:
-```js
-<Header title="Welcome to the Animal Admin Page!!" />
+```html
+<h1 class="text-4xl font-extrabold leading-none tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-white">
+  Welcome to the Animal Admin Page!!
+</h1>
 ```
 
 ### Adding component to routes with Authentication
 Import and add the `AdminAnimals` component to the `signedInRoutes` array ([`src/Routing.js:43`](https://github.com/SCE-Development/Core-v4/blob/ed41b286228c7793680d40e9471aed56767a2848/src/Routing.js#L43)). Let's make the route `animal-admin`.
 It should look something like:
-```js
+```jsx
 // importing the component
 import AnimalAdmin from './Pages/Animals/AnimalAdmin';
 
