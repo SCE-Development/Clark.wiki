@@ -160,10 +160,10 @@ router.post('/deleteAnimal', (req, res) => {
 ```
 
 ```
-http://localhost:8084/api/Animal/createAnimal
-http://localhost:8084/api/Animal/getAnimals
-http://localhost:8084/api/Animal/editAnimal
-http://localhost:8084/api/Animal/deleteAnimal
+http://localhost:8080/api/Animal/createAnimal
+http://localhost:8080/api/Animal/getAnimals
+http://localhost:8080/api/Animal/editAnimal
+http://localhost:8080/api/Animal/deleteAnimal
 ```
 
 ## Testing With Postman
