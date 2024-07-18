@@ -197,7 +197,12 @@ To add Animals from the Admin Component, let's add another function in APIFuncti
 export async function createAnimal(newAnimal, token) {
   let status = new ApiResponse();
   await axios.post(ANIMAL_API_URL + '/Animal/createAnimal',
-    { ...newAnimal, token }).catch(err => {
+    newAnimal,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    }).catch(err => {
       status.error = true;
       status.responseData = err;
     });
