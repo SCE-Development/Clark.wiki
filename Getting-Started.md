@@ -35,7 +35,7 @@ To simply run the application's frontend, paste the below command into your term
 ```
 npm run start
 ```
-Shortly after, a window in your browser will open with the website on `localhost:3000`.
+Shortly after, a window in your browser will open with the website on `http://localhost:3000`.
 
 ### Frontend and Backend
 In another new terminal window or tab, run the application with the command below:
