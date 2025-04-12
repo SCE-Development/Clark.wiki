@@ -1,5 +1,6 @@
 # Architecture Diagram
-![SCE Website Architecture drawio](https://github.com/SCE-Development/Clark/assets/36345325/9ad783d9-cd50-44f2-b31f-72d2ab8f55b0)
+![sce](https://github.com/user-attachments/assets/c0aa91bd-f76a-4def-9079-2e10e4057b6c)
+
 
 # User
 This is code than runs strictly on the browser. In this project, all of the code is found in [`src/`](https://github.com/SCE-Development/Core-v4/tree/dev/src)
