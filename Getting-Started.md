@@ -36,7 +36,7 @@ skip the below sections, just do
 sce run c
 ```
 
-the application will be visible at both http://localhost and http://localhost:3000
+the frontend will be visible at both http://localhost and http://localhost:3000. the backend can be seen at http://localhost:8080
 
 ### Frontend Only
 To simply run the application's frontend, paste the below command into your terminal.
