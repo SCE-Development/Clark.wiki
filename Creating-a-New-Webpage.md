@@ -225,12 +225,14 @@ Finally, lets add some inputs so our react code will look like:
 ```js
 import React, { useEffect, useState } from 'react';
 import { getAllAnimals, createAnimal } from '../../APIFunctions/Animals';
+import { useUser } from '../../Components/context/UserContext;
 
 export default function AnimalPage(props) {
   const [animals, setAnimals] = useState([]);
   const [description, setDescription] = useState();
   const [name, setName] = useState();
   const [lifespan, setLifespan] = useState();
+  const { user } = useUser();
 
   async function getAnimalsFromDB() {
     const animalsFromDB = await getAllAnimals();
@@ -305,7 +307,7 @@ export default function AnimalPage(props) {
               name,
               description,
               lifespan,
-            }, props.user.token)}
+            }, user.token)}
           >
             Save
           </button>
