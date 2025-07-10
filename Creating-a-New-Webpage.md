@@ -227,7 +227,7 @@ import React, { useEffect, useState } from 'react';
 import { getAllAnimals, createAnimal } from '../../APIFunctions/Animals';
 import { useUser } from '../../Components/context/UserContext;
 
-export default function AnimalPage(props) {
+export default function AnimalPage() {
   const [animals, setAnimals] = useState([]);
   const [description, setDescription] = useState();
   const [name, setName] = useState();
