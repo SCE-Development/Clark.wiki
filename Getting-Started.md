@@ -91,17 +91,16 @@ The terminal will now prompt for `Client ID`, then the `Client Secret`, and fina
 7. We can now give the `Authorization Code` to the prompt. 
     - ![image](https://user-images.githubusercontent.com/36345325/83361205-d6c73980-a33b-11ea-8d69-24b1fa0898e8.png)
 
-8. A `token.json` file should be created under `/api/config/` and you're now good to go, let's see your authorization token being used. In a terminal window use the command: (*make sure you have 2 other terminal windows running the frontend and mongoDB*)
+8. A `token.json` file should be created under `/api/config/`, you should see your authorization token being used there. In a terminal window use the command: (*make sure you have 2 other terminal windows running the frontend and mongoDB, or one window running the full stack with `sce run c`*)
     ```
     NODE_ENV=production npm run server
     ```
     - If the command throws an error, you can simply change the `NODE_ENV` variables inside `docker-config.yml`
-
-    - Ensure your `token.json` has a `refresh_token`. If not, add the key value pair to the json. 
+    - Ensure your `token.json` has a `refresh_token`. If not, add the key value pair to token.json. 
     - You should find `Refresh token` right below the `Authorization Code`
 
 9. Now test it by sending an email to yourself!
-    - ![fake-email](https://user-images.githubusercontent.com/36345325/83361021-68ce4280-a33a-11ea-8c4b-ab12140fab6c.png)
+
 10. If you see an email in your inbox from yourself, it worked!. 
     - If you do not, ensure `config.json` has `USER` set to the email you want to be sending the email from, and `REFRESH_TOKEN` set to the refresh token.
 
