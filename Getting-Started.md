@@ -62,28 +62,48 @@ After some time, the application will load in the browser's terminal.
 npm run create-user
 ```
 Follow the prompts and if the website is running from the steps above, you should be able to login with this created account.
-
 ## Setting Up GMail (Skip if you are a new dev member!)
 *Pre-requisite: you will need a Google Cloud Platform project setup to complete this section.*
-  1. Create a new `config.json` file in the `/api/config/` directory by simply making a copy of the existing `config.example.json` and renaming it.
-  1. Open a terminal window and run:
-      ```
-      npm run generate-token
-      ```
-  1. Before anything, you must have a GCP project setup. The first 2 steps will prompt you for Client ID & Secret keys, obtain from [https://console.cloud.google.com/](https://console.cloud.google.com/) under the API Credentials section. Some GCP consoles look differently, so the info we need can be found in either of these:
+1. Create a new `config.json` file in the `/api/config/` directory by simply making a copy of the existing `config.example.json` and renaming copy to `config.json`.
 
-      - ![api-credentials](https://user-images.githubusercontent.com/36345325/83360935-d2018600-a339-11ea-8650-a28bc4c18ba7.png) ![api-credentials](https://user-images.githubusercontent.com/42355738/87125753-e0e42e00-c23f-11ea-8ba7-b4c53bd91424.png)
-- the redirect uri needs to be `https://developers.google.com/oauthplayground`
-  1. The third step will prompt you to visit a link and get an auth code. You'll need to first authorize your GCP project, then copy the value in this text input, paste it into the server terminal and hit enter. 
-      - ![image](https://user-images.githubusercontent.com/36345325/83361205-d6c73980-a33b-11ea-8d69-24b1fa0898e8.png)
-  1. A `token.json` file should be created under `/api/config/` and you're now good to go, let's see your authorization token being used. In a terminal window use the command: (*make sure you have 2 other terminal windows running the frontend and mongoDB*)
-      ```
-      NODE_ENV=production npm run server
-      ```
-  1. Create an account with a fake email.
-      - ![fake-email](https://user-images.githubusercontent.com/36345325/83361021-68ce4280-a33a-11ea-8c4b-ab12140fab6c.png)
-  1. If you are taken to the confirmation page saying "Your application has submitted!", then you're good to go. 
-      - *Since signing up with a fake email, you won't be able to see the actual verification email.*
+2. Open a terminal window and run:
+    ```
+    npm run generate-token
+    ```
+The terminal will now prompt for `Client ID`, then the `Client Secret`, and finally the `Authorization Code`
+
+3. Before anything, you must have a GCP(Google Cloud Project) setup. 
+    - Create a Google Cloud Account
+    - Start a new project
+    - Follow the prompts, make sure to select `External` in the Audience section to allow for testing
+    - We can now create Clients in our app, navigate to `Clients` in the left side nav bar to create one
+    - Add `https://developers.google.com/oauthplayground` the Authorized redirect URIs to allow OAuth 2.0 Playground to act as the client app and simulate the authorization flow. 
+    - We should now see the client appear under the `Clients` section
+
+4. Select the client we created to obtain `Client ID` and `Client Secret`. Copy them into the prompt from `npm run generate-code`
+
+6. You should now see the third prompt, asking you to visit a link and get an `Authorization code`. Before you copy the `Authorization code`, ensure you have selected and authorized the APIs needed in Step 1.
+    - In this example we are looking to send a verification email.
+    - We can use the search function to find mail related APIs
+    - Select the one you feel appropriate 
+    - Click `Authorize APIs`
+
+7. We can now give the `Authorization Code` to the prompt. 
+    - ![image](https://user-images.githubusercontent.com/36345325/83361205-d6c73980-a33b-11ea-8d69-24b1fa0898e8.png)
+
+8. A `token.json` file should be created under `/api/config/` and you're now good to go, let's see your authorization token being used. In a terminal window use the command: (*make sure you have 2 other terminal windows running the frontend and mongoDB*)
+    ```
+    NODE_ENV=production npm run server
+    ```
+    - If the command throws an error, you can simply change the `NODE_ENV` variables inside `docker-config.yml`
+
+    - Ensure your `token.json` has a `refresh_token`. If not, add the key value pair to the json. 
+    - You should find `Refresh token` right below the `Authorization Code`
+
+9. Now test it by sending an email to yourself!
+    - ![fake-email](https://user-images.githubusercontent.com/36345325/83361021-68ce4280-a33a-11ea-8c4b-ab12140fab6c.png)
+10. If you see an email in your inbox from yourself, it worked!. 
+    - If you do not, ensure `config.json` has `USER` set to the email you want to be sending the email from, and `REFRESH_TOKEN` set to the refresh token.
 
 - Note: you need access into the sce.sjsu@gmail.com email account in order to set this up.
 - Note: If you need to repeat this process, delete any existing token.js file.
