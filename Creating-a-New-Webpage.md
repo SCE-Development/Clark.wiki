@@ -67,22 +67,26 @@ Since this tutorial is an extension from the backend, we should use our newly cr
 Create a new file called `Animals.js` in the above directory. Let's create a function that will call on our API that will return all Animals in MongoDB (from the previous [tutorial](https://github.com/SCE-Development/Core-v4/wiki/Creating-a-New-Server#reading-data)!).
 
 ```js
-import axios from 'axios';
 import { ApiResponse } from './ApiResponses';
 
-let ANIMAL_API_URL = 'http://localhost:8084/animal_api';
+// if you are running the website with `sce run c`
+// change the below string to:
+// http://localhost:8080/api
+const ANIMAL_API_URL = 'http://localhost:8084/animal_api';
 
 export async function getAllAnimals() {
   let status = new ApiResponse();
-  await axios
-    .get(ANIMAL_API_URL + '/Animal/getAnimals')
-    .then(res => {
-      status.responseData = res.data;
-    })
-    .catch(err => {
-      status.responseData = err;
+  try {
+    const res = await fetch(ANIMAL_API_URL + '/Animal/getAnimals')
+    if (res.ok) {
+      status.responseData = await res.json();
+    } else {
       status.error = true;
-    });
+    }
+  } catch (err) {
+    status.responseData = err;
+    status.error = true;
+  }
   return status;
 }
 ```
