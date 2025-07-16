@@ -103,9 +103,8 @@ The terminal will prompt for `Client ID`, then the `Client Secret`, copy the `Cl
 8. Now test it by sending an email to yourself!
 
 9. If you see an email in your inbox from yourself, it worked!. 
-    - If you do not, ensure `config.json` has `USER` set to the email you want to be sending the email from, and `REFRESH_TOKEN` set to the refresh token.
+    - If you do not, ensure `config.json` has `USER` set to the email you want to be sending the email from.
 
-- Note: you need access into the sce.sjsu@gmail.com email account in order to set this up.
 - Note: If you need to repeat this process, delete any existing token.js file.
 
 ## Setting up RFID server (Skip if you are a new dev member!)
