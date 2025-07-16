@@ -64,15 +64,9 @@ npm run create-user
 Follow the prompts and if the website is running from the steps above, you should be able to login with this created account.
 ## Setting Up GMail (Skip if you are a new dev member!)
 *Pre-requisite: you will need a Google Cloud Platform project setup to complete this section.*
-1. Create a new `config.json` file in the `/api/config/` directory by simply making a copy of the existing `config.example.json` and renaming copy to `config.json`.
 
-2. Open a terminal window and run:
-    ```
-    npm run generate-token
-    ```
-The terminal will now prompt for `Client ID`, then the `Client Secret`, and finally the `Authorization Code`
 
-3. Before anything, you must have a GCP(Google Cloud Project) setup. 
+1. Before anything, you must have a GCP(Google Cloud Project) setup. 
     - Create a Google Cloud Account
     - Start a new project
     - Follow the prompts, make sure to select `External` in the Audience section to allow for testing
@@ -80,28 +74,35 @@ The terminal will now prompt for `Client ID`, then the `Client Secret`, and fina
     - Add `https://developers.google.com/oauthplayground` the Authorized redirect URIs to allow OAuth 2.0 Playground to act as the client app and simulate the authorization flow. 
     - We should now see the client appear under the `Clients` section
 
-4. Select the client we created to obtain `Client ID` and `Client Secret`. Copy them into the prompt from `npm run generate-code`
+2. Select the client we created to obtain `Client ID` and `Client Secret`.
 
-6. You should now see the third prompt, asking you to visit a link and get an `Authorization code`. Before you copy the `Authorization code`, ensure you have selected and authorized the APIs needed in Step 1.
+3. Create a new `config.json` file in the `/api/config/` directory by simply making a copy of the existing `config.example.json` and renaming copy to `config.json`.
+    - Ensure in the USER in `config.json` is the email you plan on using to send the verification email from. 
+
+4. Open a terminal window and run:
+    ```
+    npm run generate-token
+    ```
+The terminal will prompt for `Client ID`, then the `Client Secret`, copy the `Client ID` and `Client Secret` obtained earlier from Google Cloud.
+
+5. You should now see the third prompt, asking you to visit a link and get an `Authorization code`. Before you copy the `Authorization code`, ensure you have selected and authorized the APIs needed in Step 1.
     - In this example we are looking to send a verification email.
     - We can use the search function to find mail related APIs
     - Select the one you feel appropriate 
     - Click `Authorize APIs`
 
-7. We can now give the `Authorization Code` to the prompt. 
+6. We can now give the `Authorization Code` to the prompt. 
     - ![image](https://user-images.githubusercontent.com/36345325/83361205-d6c73980-a33b-11ea-8d69-24b1fa0898e8.png)
 
-8. A `token.json` file should be created under `/api/config/`, you should see your authorization token being used there. In a terminal window use the command: (*make sure you have 2 other terminal windows running the frontend and mongoDB, or one window running the full stack with `sce run c`*)
+7. A `token.json` file should be created under `/api/config/`, you should see your authorization token being used there. In a terminal window use the command: (*make sure you have 2 other terminal windows running the frontend and mongoDB, or one window running the full stack with `sce run c`*)
     ```
     NODE_ENV=production npm run server
     ```
     - If the command throws an error, you can simply change the `NODE_ENV` variables inside `docker-config.yml`
-    - Ensure your `token.json` has a `refresh_token`. If not, add the key value pair to token.json. 
-    - You should find `Refresh token` right below the `Authorization Code`
 
-9. Now test it by sending an email to yourself!
+8. Now test it by sending an email to yourself!
 
-10. If you see an email in your inbox from yourself, it worked!. 
+9. If you see an email in your inbox from yourself, it worked!. 
     - If you do not, ensure `config.json` has `USER` set to the email you want to be sending the email from, and `REFRESH_TOKEN` set to the refresh token.
 
 - Note: you need access into the sce.sjsu@gmail.com email account in order to set this up.
