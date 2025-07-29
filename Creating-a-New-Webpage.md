@@ -229,7 +229,7 @@ Finally, lets add some inputs so our react code will look like:
 ```js
 import React, { useEffect, useState } from 'react';
 import { getAllAnimals, createAnimal } from '../../APIFunctions/Animals';
-import { useSCE } from '../../Components/context/SceContext;;
+import { useSCE } from '../../Components/context/SceContext';
 
 export default function AnimalPage() {
   const [animals, setAnimals] = useState([]);
