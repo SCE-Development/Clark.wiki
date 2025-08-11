@@ -97,9 +97,11 @@ The terminal will prompt for `Client ID`, then the `Client Secret`, copy the `Cl
 
 7. A `token.json` file should be created under `/api/config/`, you should see your authorization token being used there. In a terminal window use the command: (*make sure you have 2 other terminal windows running the frontend and mongoDB, or one window running the full stack with `sce run c`*)
 <img width="1200" height="80" alt="image" src="https://github.com/user-attachments/assets/c73a17fe-d49c-4b3d-a09e-9b27c421c594" />
+
     ```
     NODE_ENV=production npm run server
     ```
+
     - If the command throws an error, you can simply change the `NODE_ENV` variables inside `docker-config.yml`
 
 8. Now test it by sending an email to yourself!
