@@ -88,7 +88,7 @@ The terminal will prompt for `Client ID`, then the `Client Secret`, copy the `Cl
 5. You should now see the third prompt, asking you to visit a link and get an `Authorization code`. Before you copy the `Authorization code`, ensure you have selected and authorized the APIs needed in Step 1.
     - In this example we are looking to send a verification email.
     - We can use the search function to find mail related APIs
-<img width="1016" height="1964" alt="image" src="https://github.com/user-attachments/assets/32e865dc-e552-4c05-b7fd-b3736a31f4ca" />
+<img width="500" height="1000" alt="image" src="https://github.com/user-attachments/assets/32e865dc-e552-4c05-b7fd-b3736a31f4ca" />
     - Select the one you feel appropriate 
     - Click `Authorize APIs`
 
