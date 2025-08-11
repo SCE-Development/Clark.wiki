@@ -105,7 +105,7 @@ NODE_ENV=production npm run server
 ```
 
 8. Now test it by sending an email to yourself!
-    - Ensure your `config.json` looks something like this
+    - Ensure your `config.json`'s `googleApiKeys` section looks something like this
 <img width="1201" height="195" alt="image" src="https://github.com/user-attachments/assets/d469a939-25b6-4f18-aa40-575bd867e208" />
 
 9. If you see an email in your inbox from yourself, it worked!. 
