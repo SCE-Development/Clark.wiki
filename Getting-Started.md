@@ -96,7 +96,7 @@ The terminal will prompt for `Client ID`, then the `Client Secret`, copy the `Cl
     - ![image](https://user-images.githubusercontent.com/36345325/83361205-d6c73980-a33b-11ea-8d69-24b1fa0898e8.png)
 
 7. A `token.json` file should be created under `/api/config/`, you should see your authorization token being used there. In a terminal window use the command: (*make sure you have 2 other terminal windows running the frontend and mongoDB, or one window running the full stack with `sce run c`*)
-<img width="1200" height="100" alt="image" src="https://github.com/user-attachments/assets/c73a17fe-d49c-4b3d-a09e-9b27c421c594" />
+<img width="1200" height="80" alt="image" src="https://github.com/user-attachments/assets/c73a17fe-d49c-4b3d-a09e-9b27c421c594" />
     ```
     NODE_ENV=production npm run server
     ```
