@@ -113,11 +113,16 @@ NODE_ENV=production npm run server
 
 - Note: If you need to repeat this process, delete any existing token.js file.
 
-## Setting up RFID server (Skip if you are a new dev member!)
-Prerequisites: Find the `AWS-IOT` folder in the shared google drive folder and download it.
-1. Drag and drop the `AWS-IOT` folder into `Core-v4/api/`
-2. Run `npm start`, `npm run server` and `mongod` commands in separate terminals
-3. Login into the website as an admin and go to RFID Manager
-4. Follow the instructions on how to [setup ESP32](https://github.com/SCE-Development/Centauri#readme)
+## Setting up Captcha (Skip if you dont know what this is)
+- Create a v2 captcha key pair like below:
+<img width="1385" height="1187" alt="image" src="https://github.com/user-attachments/assets/4198b308-452c-4d03-afac-ca3da6dee64e" />
+- copy the site key into the src/config/config.json
+```json
+{
+  "sitekey": "SITEKEY_VALUE_HERE"
+}
+```
+- copy the secret key into the api/config/config.json, specifically `CAPTCHA_SECRET_KEY` value in the `googleApiKeys` object.
+
 ## Having trouble?
 Post any relevant screenshots in #development in the SCE Slack and we'll sort it out.
