@@ -68,6 +68,10 @@ const {
   BAD_REQUEST,
   NOT_FOUND
 } = require('../../util/constants').STATUS_CODES;
+
+
+// make sure this line is at the bottom of your file
+module.exports = router;
 ```
 
 The above snippet imports express and the Animal schema we defined above so we can interact with the Animal collection in MongoDB.
