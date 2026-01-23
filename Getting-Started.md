@@ -61,7 +61,11 @@ After some time, the application will load in the browser's terminal.
 ```
 npm run create-user
 ```
-Follow the prompts and if the website is running from the steps above, you should be able to login with this created account.
+If that throws an error, you can also run
+```
+sce create
+```
+to create a user. Follow the prompts and if the website is running from the steps above, you should be able to login with this created account.
 ## Setting Up GMail (Skip if you are a new dev member!)
 *Pre-requisite: you will need a Google Cloud Platform project setup to complete this section.*
 
@@ -83,7 +87,8 @@ Follow the prompts and if the website is running from the steps above, you shoul
     ```
     npm run generate-token
     ```
-The terminal will prompt for `Client ID`, then the `Client Secret`, copy the `Client ID` and `Client Secret` obtained earlier from Google Cloud.
+    - The terminal will prompt for `Client ID`, then the `Client Secret`, copy the `Client ID` and `Client Secret` obtained earlier from Google Cloud.
+    - If the command throws an error, run `npm run server-install` and try again.
 
 5. You should now see the third prompt, asking you to visit a link and get an `Authorization code`. Before you copy the `Authorization code`, ensure you have selected and authorized the APIs needed in Step 1.
     - In this example we are looking to send a verification email.
@@ -104,7 +109,7 @@ The terminal will prompt for `Client ID`, then the `Client Secret`, copy the `Cl
 NODE_ENV=production npm run server
 ```
 
-8. Now test it by sending an email to yourself!
+8. Now test it by sending an email to yourself! To do this, log in using the credentials you get from the Creating an Account section. Press on the Admin button in the header row. Press the Edit Profile button in the side row, then and press the Resend button to send the verification email.
     - Ensure your `config.json`'s `googleApiKeys` section looks something like this
 <img width="1201" height="195" alt="image" src="https://github.com/user-attachments/assets/d469a939-25b6-4f18-aa40-575bd867e208" />
 
