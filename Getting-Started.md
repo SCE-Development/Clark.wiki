@@ -63,9 +63,9 @@ npm run create-user
 ```
 If that throws an error, you can also run
 ```
-sce create
+sce create <access-level> 
 ```
-to create a user. Follow the prompts and if the website is running from the steps above, you should be able to login with this created account.
+to create a user. Default access level is `admin`; you can also specify `officer`, `member`, or `nonmember`. Follow the prompts and if the website is running from the steps above, you should be able to login with this created account.
 ## Setting Up GMail (Skip if you are a new dev member!)
 *Pre-requisite: you will need a Google Cloud Platform project setup to complete this section.*
 
